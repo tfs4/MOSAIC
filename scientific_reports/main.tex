@@ -1,0 +1,772 @@
+% MOSAIC manuscript — Nature initial submission track
+% Springer Nature LaTeX template (sn-jnl); see README.md and Nature formatting guide.
+
+\documentclass[pdflatex,sn-nature]{sn-jnl}
+
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{booktabs}%
+\usepackage[table]{xcolor}% rowcolor in results tables
+
+\usepackage{lineno}
+\renewcommand\linenumberfont{\normalfont\tiny\sffamily}
+
+\newcommand{\method}{MOSAIC}
+
+\raggedbottom
+
+\begin{document}
+\linenumbers
+
+\title[\method{}]{MOSAIC (Morphology-Oriented Spatial Attention for Inferring Cell Expression)}
+
+\author*[1]{\fnm{Thiago} \sur{Fernandes}}\email{thiago.sousa@ifg.edu.br}
+\author[2,3]{\fnm{Matheus Farinaro} \sur{Vesco}}
+\author[4]{\fnm{Guilherme Rodrigues} \sur{de-Mira}}
+\author[6]{\fnm{Dyego} \sur{Fernandes}}
+\author[4,5]{\fnm{Mauro C\'{e}sar Cafund\'{o}} \sur{Morais}}
+\author[3]{\fnm{Adriana} \sur{Simizo}}
+\author[2]{\fnm{Helder Takashi Imoto} \sur{Nakaya}}
+\author[1]{\fnm{Celso} \sur{Camilo}}
+
+\affil*[1]{\orgname{Universidade Federal de Goi\'{a}s}, \orgaddress{\city{Goi\^{a}nia}, \country{Brazil}}}
+\affil[2]{\orgname{Hospital Israelita Albert Einstein}, \orgaddress{\city{S\~{a}o Paulo}, \state{SP}, \country{Brazil}}}
+\affil[3]{\orgname{Faculdade Israelita de Ci\^{e}ncias da Sa\'{u}de Albert Einstein}, \orgname{Hospital Israelita Albert Einstein}, \orgaddress{\street{Av. Padre Lebret, Morumbi}, \city{S\~{a}o Paulo}, \postcode{05653-120}, \state{SP}, \country{Brazil}}}
+\affil[4]{\orgname{Faculdade de Ci\^{e}ncias Farmac\^{e}uticas, Universidade de S\~{a}o Paulo}, \orgaddress{\city{S\~{a}o Paulo}, \state{SP}, \country{Brazil}}}
+\affil[5]{\orgname{Institut Pasteur de S\~{a}o Paulo}, \orgaddress{\city{S\~{a}o Paulo}, \state{SP}, \country{Brazil}}}
+\affil[6]{\orgname{University of Colorado Boulder}, \orgaddress{\city{Boulder}, \state{CO}, \country{USA}}}
+
+\abstract{%
+Spatial transcriptomics maps gene expression in tissue, but cost and throughput limit large studies of ulcerative colitis and related disorders. Here we present \method{}, a two-phase computational framework that predicts single-cell gene expression from routine H\&E histology and then assigns cell lineages using only those predicted profiles. Phase~A uses each cell's image together with six spatially nearest neighbours; Phase~B classifies nine curator-defined in-house lineages (integrative clustering of challenge expression; not supplied as challenge annotations) without further use of images. On inflamed colon tissue from the Autoimmune Disease Machine Learning Challenge, with training and test on different patient sections, mean agreement between predicted and measured expression was modest (Pearson 0.22 and Spearman 0.17 across 460 genes) with heterogeneous recovery across genes, and lineage accuracy reached 63\%---well above chance (11\%) and a majority-class rule (14\%), though below a control trained on measured expression (95\%). Predicted profiles therefore retain usable lineage structure on a held-out section. These findings support a proof-of-concept under conservative evaluation; they do not establish clinical utility or generalisation beyond this dataset.%
+}
+
+\keywords{spatial transcriptomics, histopathology, deep learning, ulcerative colitis, attention}
+
+\maketitle
+
+\section{Introduction}
+
+Spatial transcriptomics measures gene expression while preserving where cells sit in tissue \cite{rao2021exploring,moses2022museum}. The approach has advanced understanding of tissue organisation and disease, yet cost and technical demands still limit how widely it can be applied. In ulcerative colitis (UC), pathologists rely on H\&E-stained biopsies to assess inflammation and healing, whereas single-cell and spatial genomics reveal immune, epithelial and stromal programmes that morphology alone does not fully resolve \cite{pai2019histologic,smillie2019colon,hickey2023intestine}. Archival H\&E collections are vast compared with paired spatial assays, motivating models that infer cell-resolved expression from routine histology.
+
+Computational methods now link histology to spatial or single-cell expression \cite{wang2025benchmarking}. Spot-level models aggregate many cells per measurement \cite{he2020integrating,zeng2022his2st}; single-cell approaches use contrastive learning, multiple-instance designs or multitask heads \cite{chadoutaud2025scellst,fu2025ghist}. Neighbourhood size, aggregation and validation design differ across studies, and reported accuracy often depends on random cell-level splits that can inflate scores when cells from the same slide appear in both training and test---a form of spatial leakage that overstates generalisation to new sections and patients.
+
+Here we present \method{} (Morphology-Oriented Spatial Attention for Inferring Cell Expression), a two-phase framework evaluated on challenge colon tissue with Xenium readouts. \textbf{Phase~A} predicts a 460-gene panel from the target cell's H\&E patch and $K{=}6$ spatial nearest neighbours, using a convolutional image encoder and attention to weight neighbours. \textbf{Phase~B} assigns nine integration-derived lineages from predicted expression only, without images at test time, to test whether Phase~A retains lineage-relevant molecular signal beyond aggregate correlation. We use one patient-disjoint split (all UC6 for training; 20\% of UC7 for validation; 10\% of UC1 for testing; seed 42) so that no cells from validation or test slides enter Phase~A training. Detailed outcomes and limitations are reported in Results and Methods.
+
+\section{Results}
+\label{sec:results}
+
+We report one pre-specified patient-disjoint evaluation on challenge colon data: histology-to-expression recovery (Phase~A) and lineage assignment from predicted profiles alone (Phase~B).
+
+\subsection{Study design and data}
+\label{sec:dataset}
+\label{sec:experimental_design}
+
+Data come from the Autoimmune Disease Machine Learning Challenge (Broad Institute, 2024)\footnote{Official name: Autoimmune Disease Machine Learning Challenge (AMLC).}, with co-registered H\&E and Xenium in situ spatial transcriptomics \cite{janesick2023high} from human colon. Each cell has a challenge panel of \textbf{460 genes}, a $128\times128$ pixel H\&E patch centred on the nucleus, a 460-dimensional expression vector and, for Phase~B, an integration-derived lineage label. Inflamed ulcerative colitis sections UC6, UC7 and UC1 define the primary split. Each of these three slides comes from a different patient, so the split is both slide-disjoint and patient-disjoint.
+
+Expression was $\log(1+x)$ transformed and z-scored using means and standard deviations fit on \textbf{training cells (UC6)} only. Cell-type labels were produced in house by integrating all seven challenge samples with Harmony \cite{korsunsky2019harmony}, Leiden clustering \cite{traag2019leiden} in Scanpy \cite{wolf2018scanpy} (13 clusters), and curator mapping to nine lineages: B cells, endothelial cells, epithelial cells, fibroblasts, glia, lymphatic endothelial cells, myeloid cells, T cells and vascular smooth muscle (Methods; Extended Data Fig.~2 and Extended Data Table~10). These labels are operational supervision targets, not independent histopathology for every cell.
+
+The primary split therefore trains, validates and tests on three different patients: Phase~A trains on \textbf{all} UC6 cells, monitors on a random \textbf{20\%} of UC7 and tests on a random \textbf{10\%} of UC1 (seed 42). After requiring paired patches and labels, $n{=}223{,}781$ (train), 28{,}941 (validation) and 20{,}253 (test) cells remain (Extended Data Table~1). Phase~B uses the same partition on Phase~A outputs. Patches are in pixel coordinates; microns-per-pixel was not provided in the challenge release.
+
+We prioritise slide-disjoint generalisation over pooled cell-level $K$-fold cross-validation, which can inflate scores when correlated cells from the same section appear in both training and test. Uncertainty from cell resampling or bootstrap is not reported; seed-to-seed variation is in Table~\ref{tab:seed_sweep}.
+
+\subsection{Gene expression from histology (Phase~A)}
+\label{sec:results_expr}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/figure2_mosaic_pipeline.pdf}
+    \caption{\textbf{Overview of the \method{} two-phase framework.}
+    \textbf{a,} Phase~A: $128\times128$ px patches from a target cell and $K{=}6$ spatial neighbours are encoded by ConvNeXt-Tiny; attention aggregates neighbour embeddings; an expression head outputs 460 genes.
+    \textbf{b,} Phase~B: an MLP (460$\rightarrow$256$\rightarrow$128$\rightarrow$9) classifies nine lineages from predicted expression only (no H\&E at test time).
+    }
+    \label{fig:architecture}
+\end{figure}
+
+Phase~A predicts the 460-gene panel from H\&E and $K{=}6$ spatial neighbours with attention-based aggregation (Methods). On UC1 test cells---a section never used in training---mean per-gene Pearson correlation (PCC) between predicted and measured Xenium expression was \textbf{0.222} (median 0.201; Extended Data Table~2). Mean per-gene Spearman was \textbf{0.174} (median 0.155). Spearman below Pearson is expected when a subset of genes drives linear association; that both coefficients are clearly positive, and that the median PCC is close to the mean, indicates recovery across much of the panel rather than a few outliers. MAE and RMSE on the same per-gene $z$-scores were \textbf{0.343} and \textbf{0.968}; these errors live in the Phase~A training space and should not be read as raw-count residuals. The result is partial reconstruction: morphology does not replace Xenium, but a held-out slide still yields a stable, gene-wise association with the 460-gene panel. Structural and epithelial markers, including \textit{TAGLN} and \textit{EPCAM}, ranked among the highest per-gene correlations (Extended Data Table~9), which matches the hypothesis that H\&E encodes some lineage-linked programmes more readily than others. Magnitudes remain lower than many literature values obtained under random cell-level splits (Extended Data Table~8); we treat that gap as a consequence of conservative, slide-disjoint evaluation rather than as a claim that \method{} underperforms those systems. Validation monitoring on UC7 reached mean per-gene PCC 0.275; that value is not used for test claims.
+
+\subsection{Lineage assignment from predicted expression (Phase~B)}
+\label{sec:results_cls}
+
+Phase~B is a molecular utility test: it assigns nine lineages from \textbf{predicted} expression only---no H\&E at test time---to ask whether Phase~A outputs retain lineage-relevant structure. On UC1 test cells ($n{=}20{,}253$), uniform chance and majority-class baselines yield 11.1\% and 14.4\% accuracy. \method{} reaches \textbf{63.4\%} accuracy (macro F1 0.544; weighted F1 0.626), several times chance and well above a constant majority rule. Weighted F1 close to accuracy indicates that the gain is not confined to one abundant class. Epithelial cells and vascular smooth muscle---lineages with relatively distinctive H\&E appearance---reach F1 0.843 and 0.900 (Extended Data Table~3). Thus the predicted 460-gene vectors already carry usable lineage signal on a held-out section, which is the claim Phase~B is designed to test. The same multi-layer perceptron trained on \emph{measured} Xenium expression under the identical split reaches \textbf{94.7\%} accuracy, a ceiling control showing that the nine labels are separable in the panel when histology-induced error is removed. The remaining gap (63.4\% versus 94.7\%) therefore bounds how much Phase~A still leaves on the table; it does not imply that the predicted profiles are unstructured.
+
+\begin{table}[htbp]
+    \centering
+    \caption{\textbf{Phase~B classification on UC1 test cells} ($n{=}20{,}253$). Same patient-disjoint split and MLP architecture (Methods); rows differ only in input expression.}
+    \label{tab:cls_baselines}
+    \small
+    \begin{tabular}{p{5.2cm}rr}
+        \toprule
+        \textbf{Input to MLP} & \textbf{Acc.} & \textbf{Macro F1} \\
+        \midrule
+        Random (uniform over nine lineages) & 0.111 & 0.111 \\
+        Majority class (always B cells) & 0.144 & 0.028 \\
+        \rowcolor{gray!15}
+        \textbf{\method{} Phase~B: predicted expression} & \textbf{0.634} & \textbf{0.544} \\
+        Measured Xenium (ceiling control)$^\dagger$ & 0.947 & 0.945 \\
+        \bottomrule
+    \end{tabular}
+    \begin{tablenotes}
+        \footnotesize
+        \item $^\dagger$Observed 460-gene matrix from in situ profiling, not inferred from H\&E.
+    \end{tablenotes}
+\end{table}
+
+Per-class metrics are uneven (Extended Data Table~3). Lymphatic endothelial cells are rare on the UC1 test subset ($n{=}161$, $0.8\%$) and show \textbf{both} low precision (0.181) and low recall (0.081; F1 0.112). The confusion matrix (Fig.~\ref{fig:confusion}) assigns many of these cells to vascular smooth muscle, consistent with overlapping H\&E morphology among stromal and vascular lineages and with labels that come from integrated Xenium clustering rather than histology. Section-shifted class frequencies (Extended Data Table~4) affect weighted versus macro F1.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.58\textwidth]{figures/confusion_UC1.png}
+    \caption{\textbf{Phase~B confusion matrix from predicted expression (UC1 test cells).} Row-normalised proportions (rows: true label; columns: predicted). Primary \method{} endpoint; same split as above. Lymphatic endothelial cells are frequently assigned to vascular smooth muscle.}
+    \label{fig:confusion}
+\end{figure}
+
+\subsection{Neighbourhood-size ablation}
+\label{sec:ablation_k}
+
+To test whether spatial neighbours contribute, we retrained Phase~A and Phase~B at $K{=}0$ (target cell only) and $K{=}4$, keeping attention aggregation, seed~42 and the same UC7/UC1 cells as the primary $K{=}6$ run (Table~\ref{tab:ablation_k}). Adding neighbours improves both expression recovery and lineage assignment. Most of the gain is already present at $K{=}4$; $K{=}6$ remains the pre-specified default. We did not run $K{=}8$.
+
+We also compared the aggregation operator at $K{=}6$ under the same seed and cells. With unweighted mean pooling of neighbour embeddings in place of attention, Phase~B test accuracy was 0.6226, compared with 0.6336 for the attention model. Attention over neighbours was retained as the primary configuration.
+
+\begin{table}[htbp]
+    \centering
+    \caption{\textbf{Neighbourhood-size ablation on the primary split.} Seed~42; identical validation and test cells ($n_{\mathrm{test}}{=}20{,}253$). $K{=}0$ uses the target patch only. $K{>}0$ uses attention over Euclidean nearest neighbours.}
+    \label{tab:ablation_k}
+    \small
+    \begin{tabular}{ccccc}
+        \toprule
+        $K$ & Val.\ PCC & Test PCC & Acc. & Macro F1 \\
+        \midrule
+        0 & 0.267 & 0.212 & 0.605 & 0.515 \\
+        4 & 0.273 & 0.218 & 0.628 & 0.541 \\
+        \rowcolor{gray!15}
+        6 & 0.275 & 0.222 & 0.634 & 0.544 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Seed robustness}
+\label{sec:seed_sweep}
+
+The primary numbers use seed~42. We repeated the full protocol ($K{=}6$, attention, same slide assignment) with seeds~0 and~20; each seed redraws the stratified validation and test subsets and retrains Phase~A and Phase~B from scratch (Table~\ref{tab:seed_sweep}). All metrics are stable across seeds: test PCC is $0.2228\pm0.0012$, accuracy $0.6309\pm0.0057$ and macro F1 $0.5456\pm0.0026$ (mean $\pm$ s.d., $n{=}3$), with standard deviations several times smaller than the effect of removing the neighbourhood (Table~\ref{tab:ablation_k}). The reported results therefore reflect the method rather than a particular random draw.
+
+\begin{table}[htbp]
+    \centering
+    \caption{\textbf{Seed robustness of the paper protocol.} $K{=}6$, attention aggregation, train UC6 / validation UC7 (20\%) / test UC1 (10\%). Seeds~0 and~20 redraw the validation and test cells and retrain both phases; they do not reuse the seed-42 indices. Spearman, MAE and RMSE are on UC1 test cells with per-gene $z$-scored targets. Mean $\pm$ s.d.\ is the sample standard deviation over $n{=}3$ seeds.}
+    \label{tab:seed_sweep}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{ccccccccc}
+        \toprule
+        Seed & Val.\ PCC & Test PCC & Spearman & MAE & RMSE & Acc. & Macro F1 & Weighted F1 \\
+        \midrule
+        0  & 0.2762 & 0.2223 & 0.1745 & 0.3444 & 0.9763 & 0.6348 & 0.5485 & 0.6299 \\
+        20 & 0.2727 & 0.2241 & 0.1762 & 0.3443 & 0.9762 & 0.6244 & 0.5448 & 0.6150 \\
+        42 & 0.2753 & 0.2220 & 0.1738 & 0.3434 & 0.9684 & 0.6336 & 0.5436 & 0.6259 \\
+        \midrule
+        Mean & 0.2748 & 0.2228 & 0.1748 & 0.3440 & 0.9737 & 0.6309 & 0.5456 & 0.6236 \\
+        s.d. & 0.0018 & 0.0012 & 0.0012 & 0.0005 & 0.0045 & 0.0057 & 0.0026 & 0.0077 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Discussion}
+\label{sec:discussion}
+
+On one patient-disjoint colon split with $K{=}6$ neighbours, \method{} recovers a usable fraction of a 460-gene Xenium panel from H\&E (mean PCC 0.222; mean Spearman 0.174) and turns those predictions into lineage calls well above chance (63.4\% accuracy; macro F1 0.544; weighted F1 0.626) without looking at the image again. That combination is the proposal: neighbourhood-aware histology can approximate single-cell expression enough for a downstream molecular task on a held-out UC section. Spearman below Pearson and $z$-scored RMSE near one standard deviation show that the approximation is incomplete---rank order and magnitude are only partly recovered---so the result is a proof-of-concept, not a substitute for in situ profiling and not a clinical benchmark.
+
+Three design choices make this reading conservative rather than optimistic. First, training and test cells come from different slides, which reduces spatial leakage that inflates pooled cell-level protocols. Second, Phase~B never sees H\&E: any lineage accuracy is evidence that Phase~A outputs are molecularly structured, not that an image classifier was reused. Third, the pipeline is fully specified---normalisation fit on UC6 only, early stopping on UC7, test metrics on UC1 only, seed 42, exact counts in Extended Data---so the same split can be re-run. Preferential recovery of morphology-linked genes (for example \textit{TAGLN} and \textit{EPCAM}) and high F1 for epithelial and vascular smooth-muscle cells are consistent with that mechanism; we do not treat top genes as independent biological validation.
+
+The measured-expression ceiling (94.7\%) versus 63.4\% from predicted profiles shows room to improve Phase~A; it also confirms that the nine labels are learnable when the input is clean. Lymphatic endothelial cells remain a clear failure mode: both precision and recall are low, the class is rare, and H\&E overlaps other stromal lineages. The lineage labels were defined by clustering measured Xenium expression across all seven challenge samples, including UC1. This does not leak test information into the models---annotation used expression only, never images, and all model fitting used UC6 cells from a different patient (Methods)---but it means Phase~B is scored against a transcriptomic clustering rather than an orthogonal histological reference. Further limitations include no bootstrap intervals; no backbone swap; dependence on challenge preprocessing, panel coverage, H\&E--Xenium alignment and in-house labels; and undocumented microns-per-pixel. Multi-section benchmarks, uncertainty quantification and orthogonal readouts will be needed before claiming utility on unseen UC cohorts.
+
+The present results also indicate how training and validation data for this task should be designed. First, the unit of held-out evaluation should be the patient, not the cell: seed-to-seed variation within a fixed slide assignment was small (Table~\ref{tab:seed_sweep}), whereas class frequencies shifted markedly between sections (Extended Data Table~4), so the dominant source of uncertainty is between-patient variation, which one test slide cannot estimate. Future datasets should include enough patients to rotate several held-out sections and report dispersion across them. Second, lineage references should be at least partly independent of the predicted modality: our labels come from Xenium clustering, so a subset of cells with pathologist annotation or immunostaining would allow Phase~B to be scored against a histological reference and would resolve whether errors such as lymphatic endothelial misassignment reflect the model or the labels. Third, rare lineages should be sampled deliberately; with $n{=}161$ lymphatic endothelial test cells, per-class estimates are unstable, and stratified collection or targeted enrichment would be needed to evaluate them. Fourth, because spatial neighbours contributed measurably (Table~\ref{tab:ablation_k}), acquisitions should record calibrated coordinates and microns-per-pixel, so that neighbourhoods can be defined in physical units and compared across scanners and cohorts. Finally, including non-inflamed and inflamed sections from the same patients would separate disease-related from inter-individual variation in the histology-to-expression mapping.
+
+\section{Methods}
+
+\subsection{MOSAIC overview}
+\label{sec:mosaic_overview}
+
+\textbf{Neighbourhood construction.} For each cell, we identify $K$ nearest neighbours by Euclidean distance in section coordinates. The primary configuration uses $K{=}6$; we also retrain $K{=}0$ and $K{=}4$ on the same seed-42 cells (Table~\ref{tab:ablation_k}). Extended Data Figure~1 illustrates target centroids and neighbour sets. Each cell contributes one $128\times128$ RGB H\&E patch centred on the nucleus for itself and for each neighbour \cite{kaur2025prestige}.
+
+\textbf{Phase~A encoder and attention.} Patches are encoded with ConvNeXt-Tiny \cite{liu2022convnet} initialised from ImageNet \cite{deng2009imagenet}. Global average pooling and generalised mean pooling (learnable $p$, initialised to 3.0) \cite{radenovic2018fine} are concatenated to 1536 dimensions per image. The target embedding defines a query; neighbour embeddings define keys and values. Scaled dot-product attention \cite{vaswani2017attention,ilse2018attention} yields weights and context:
+\begin{equation}
+    \alpha_j = \frac{\exp(\mathbf{Q} \cdot \mathbf{K}_j^\top / \sqrt{d})}{\sum_{k=1}^{K} \exp(\mathbf{Q} \cdot \mathbf{K}_k^\top / \sqrt{d})}, \quad \mathbf{c} = \sum_{j=1}^{K} \alpha_j \mathbf{V}_j
+\end{equation}
+where $d = 1536$ is the projected feature dimension. For each neighbour $j$, the score $\mathbf{Q}\mathbf{K}_j^\top$ measures compatibility between the target query and that neighbour's key; the softmax produces normalised weights $\alpha_j$ with $\sum_j \alpha_j = 1$, so $\mathbf{c}$ is a convex combination of neighbour value vectors---learned mixing on the $K$NN spatial graph rather than a fixed average. Attention is restricted to the pre-selected $K$ nearest neighbours. Target and context are concatenated ($3072$ dimensions), passed through a linear--ReLU--dropout expression head (460 genes) and a residual gene block (two linear--GELU--linear sub-blocks with a skip connection). Full layer dimensions and hyperparameters are in Extended Data Table~5.
+
+\textbf{Phase~B classifier.} A multi-layer perceptron maps 460-dimensional Phase~A outputs to nine lineage logits (460$\rightarrow$256$\rightarrow$128$\rightarrow$9; ReLU and dropout 0.5). Inputs are z-scored using Phase~A prediction statistics on UC6 training cells. No image features are used at inference. Extended Data Table~7 summarises qualitative differences from related histology-to-expression methods.
+
+\subsection{Training and evaluation}
+\label{sec:training}
+
+\textbf{Split.} Phase~A trains on all UC6 cells; early stopping uses mean per-gene PCC on a 20\% UC7 subsample (UC7 labels are not used for test-set claims or hyperparameter tuning on UC1); test metrics use a 10\% UC1 subsample (seed 42). No cells from UC7 or UC1 enter Phase~A training, avoiding split leakage from random cell-level mixing within slides. Phase~B trains on UC6 Phase~A outputs, validates on the UC7 subsample (macro F1) with the same early-stopping rule, and tests on the UC1 subsample with frozen Phase~A predictions. A diagnostic control retrains the same MLP on observed Xenium vectors.
+
+\textbf{Phase~A optimisation.} Mean squared error on log-normalised, z-scored expression; AdamW (learning rate $2\times10^{-4}$, weight decay $10^{-4}$); batch size 64; up to 30 epochs; early stopping after six epochs without validation PCC improvement; learning-rate reduction on plateau (factor 0.3, patience 2); exponential moving average of weights (decay 0.9995). Augmentation parameters are in Extended Data Table~6; ImageNet normalisation is applied to patches.
+
+\textbf{Phase~B optimisation.} Cross-entropy; Adam ($10^{-3}$, weight decay $10^{-4}$); batch size 128; up to 30 epochs; early stopping after five epochs without validation macro F1 improvement.
+
+\textbf{Implementation.} Deterministic training in PyTorch \cite{paszke2019pytorch}. The primary run and the $K$ ablation use seed~42 and shared validation/test indices. Seeds~0 and~20 repeat the protocol with a new stratified draw of the UC7/UC1 subsets (Table~\ref{tab:seed_sweep}). We do not report bootstrap intervals or backbone swaps. $K{=}8$ was not run.
+
+\subsection{Statistics}
+\label{sec:statistics}
+
+\textbf{Phase~A.} For gene $g$ on a specified cell set, PCC is the Pearson correlation between predicted and observed expression across cells; Spearman is the rank correlation on the same pairs. The primary endpoint is the mean of gene-wise PCC over 460 genes on UC1 test cells. We also report mean gene-wise Spearman and the MAE and RMSE over all test cells and genes. Errors are computed on per-gene $z$-scores (the Phase~A training space), not raw counts. Mean per-gene PCC on UC7 validation cells is used only for training monitoring.
+
+\textbf{Phase~B.} Accuracy, macro F1 (unweighted mean of per-class F1), weighted F1 and balanced accuracy on UC1 test cells. No hypothesis tests or bootstrap were performed. Cell counts $n$ are exact for each seed; seeds~0 and~20 redraw the UC7/UC1 subsets (Table~\ref{tab:seed_sweep}).
+
+\subsection{Expression preprocessing and cell-type annotation}
+\label{sec:expr_annotation}
+
+The Autoimmune Disease Machine Learning Challenge (AMLC) release provides co-registered H\&E whole-slide mosaics, Xenium in situ spatial transcriptomics, a fixed \textbf{460-gene} panel, per-cell expression matrices and $128\times128$ pixel H\&E patches centred on nuclei. It does \emph{not} provide finished single-cell type labels for supervised classification.
+
+We produced lineage labels in house from measured Xenium expression, using all seven AMLC colon samples (inflamed, I, and non-inflamed, NI; 1{,}089{,}822 cells). All seven samples were included to provide a broader transcriptomic context for annotation than the three inflamed sections used for MOSAIC training, validation and testing, reducing dependence on the cellular composition of those three sections. After concatenation, cells with fewer than five total counts and genes detected in fewer than two cells were removed. Raw counts were normalised to 10{,}000 per cell and $\log(1+x)$-transformed. All 460 panel genes were retained without restriction to highly variable genes. Expression was centred and scaled to unit variance (\texttt{sc.pp.scale}, \texttt{max\_value=10}), followed by PCA with 30 components. Profiles were integrated with Harmony \cite{korsunsky2019harmony} (harmonypy v0.0.10) through Scanpy v1.10.3 \cite{wolf2018scanpy} in Python v3.9.20, with sample identity as the batch covariate, to attenuate sample-associated variation and facilitate identification of shared lineages across sections.
+
+The neighbourhood graph was built from the 30 Harmony-corrected principal components with 15 neighbours. Unsupervised clustering used the Leiden algorithm \cite{traag2019leiden} (leidenalg v0.10.2) at resolution 0.2, yielding 13 clusters. Nine functional lineages were assigned by manual curation of marker-expression patterns across clusters, using the top differentially expressed genes per cluster (Extended Data Table~10): B cells, endothelial cells, epithelial cells, fibroblasts, glia, lymphatic endothelial cells, myeloid cells, T cells and vascular smooth muscle. Clusters 6 and 7 were assigned to B cells, clusters 0 and 11 to vascular smooth muscle, and clusters 5, 9 and 10 to myeloid cells. All 13 clusters received a lineage label; no cell in the final UC1, UC6 or UC7 manifests lacked a label. No confidence threshold or automated rejection rule was applied. Extended Data Figure~2 shows the UMAP of the 13 clusters coloured by the nine lineages. No H\&E image, patch or spatial coordinate entered this procedure. For model training, expression was $\log(1+x)$ transformed and z-scored with means and standard deviations fit on UC6 training cells only (Results).
+
+These labels are \emph{operational} supervision targets for Phase~B. They reflect integrative transcriptomic clustering and curator decisions, not an independent histopathology reference for every cell, and inherit uncertainty from integration, resolution and ambiguous markers.
+
+\textbf{Label derivation and the test slide.} Because the integration and Leiden clustering used all seven challenge samples, cells from the test slide UC1 were part of the population in which the nine lineage clusters were defined. We note this explicitly and clarify why it does not constitute data leakage into the models evaluated here. First, the annotation step used measured Xenium expression only; no H\&E image, patch or spatial neighbourhood entered the clustering, so the labels carry no information about the image-to-expression mapping that Phase~A learns. Second, UC6, UC7 and UC1 are sections from three different patients, and both phases were trained on UC6 cells only: no UC1 cell---neither its patch, its expression vector nor its label---was used to fit Phase~A weights, Phase~B weights, normalisation statistics or early stopping. Third, the labels are fixed before training and are used on UC1 solely to score predictions, exactly as any reference annotation would be. What the shared clustering does imply is that the label vocabulary is defined consistently across patients, which is a requirement for a nine-way classification to be scorable across slides at all. The residual limitation is the one already stated: the labels are derived from the same modality (Xenium) that Phase~A predicts, rather than from an orthogonal reference such as pathologist annotation or immunostaining, and Phase~B accuracy should be read as agreement with a transcriptomic clustering, not with histological ground truth.
+
+\subsection{Data availability}
+
+The H\&E images and matched Xenium spatial transcriptomics data used in this study were obtained from the Autoimmune Disease Machine Learning Challenge (AMLC), an openly documented computational challenge organised by the Broad Institute of MIT and Harvard and hosted on the CrunchDAO platform (\url{https://docs.crunchdao.com/competitions/competitions/broad-institute-autoimmune-disease}). The dataset is registration-gated: it is openly documented but distributed only to registered participants under the applicable challenge and platform terms. The present study used these data solely for secondary computational analysis and did not redistribute the raw challenge files (H\&E images, Xenium files, image patches or expression matrices). Researchers interested in accessing the data should consult the official challenge page and the applicable CrunchDAO and challenge terms. The same dataset has been used in a recent methodological benchmark \cite{kaur2025prestige}.
+
+\subsection{Code availability}
+
+All code used in this study (data preparation, Phase~A and Phase~B training, neighbourhood and aggregation ablations, seed sweeps and the computation of PCC, Spearman, MAE and RMSE) is openly available at \url{https://github.com/tfs4/MOSAIC} under the MIT License. The exact version used to generate the results reported here (release v1.0.2) is permanently archived on Zenodo at \url{https://doi.org/10.5281/zenodo.22551311}. The repository includes the configuration files, random seeds and step-by-step instructions needed to reproduce every table in this manuscript.
+
+\subsection{Large language models}
+
+Large language models (e.g.\ ChatGPT) were used solely to assist with language editing and revision of the manuscript text. They were not used for data analysis, model training, result generation or scientific interpretation.
+
+
+\backmatter
+\bmhead{Author contributions}
+
+T.F.: software, formal analysis, writing---review and editing; A.S.: spatial analysis and cell type annotation; M.C.C.M.: resources, supervision; M.F.V.: investigation; G.R.M.: formal analysis; D.F.: investigation, validation (execution of the experiments and verification of results); H.T.I.N.: conceptualization, supervision; C.C.: methodology, supervision.
+
+\bmhead{Competing interests}
+
+The authors declare no competing interests.
+
+
+\bmhead{Funding}
+
+This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors. Authors are supported by their institutional affiliations as listed.
+
+\bmhead{Ethics statement}
+
+This study involved only secondary computational analysis of data obtained from the Autoimmune Disease Machine Learning Challenge, an openly documented computational challenge organised by the Broad Institute of MIT and Harvard and hosted on the CrunchDAO platform. The data were distributed to registered participants under the applicable challenge and platform terms and did not contain identifiable patient information. The authors did not recruit human participants, collect human tissue samples, generate new human-subject data or access identifiable patient information; the original tissue collection was performed by the data-generating institution under the ethical oversight applicable to that study. Accordingly, no additional institutional ethics approval or informed consent was required for the analyses reported in this manuscript. Cell-type labels used for supervised classification were derived in house from challenge expression data and were not provided as annotations by the challenge organisers. No new human participants or biological specimens were recruited for this study.
+
+\bmhead{Acknowledgements}
+
+We thank the organisers of the Autoimmune Disease Machine Learning Challenge for providing access to paired histology and spatial transcriptomics data.
+
+\bmhead{Materials and correspondence}
+
+Correspondence and requests for materials should be addressed to T.F. (thiago.sousa@ifg.edu.br).
+
+
+\begin{appendices}
+\section{Extended Data}
+\label{sec:extended_data}
+
+Extended Data figures and tables are published online only and are not included in the print/PDF version of the Article.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[b]{0.30\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/cell_neighborhood_raw.pdf}
+        \textbf{(a)}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.30\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/cell_neighborhood_raw_k6.pdf}
+        \textbf{(b)}
+    \end{minipage}
+    \caption{\textbf{Extended Data Fig.~1 | }Spatial neighbourhood selection. \textbf{(a)} Target cell centroid. \textbf{(b)} $K{=}6$ nearest neighbours in section coordinates.}
+    \label{fig:ed_neighborhood}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/umap_clusters.pdf}
+    \caption{\textbf{Extended Data Fig.~2 | }UMAP of Leiden clusters and annotated cell lineages across seven Xenium samples. Each point is one of 1{,}089{,}822 cells from the seven integrated AMLC colon samples. The neighbourhood graph used 15 neighbours on 30 Harmony-corrected principal components with sample identity as the batch covariate. Leiden clustering at resolution 0.2 identified 13 clusters, numbered 0--12. Colours indicate the nine annotated lineages; clusters assigned to the same lineage share a colour. Clusters 6 and 7 were annotated as B cells, clusters 0 and 11 as vascular smooth muscle, and clusters 5, 9 and 10 as myeloid cells. All cells are shown.}
+    \label{fig:ed_umap}
+\end{figure}
+
+\subsection{Extended Data Table 1}
+Primary experimental run (exact values).
+
+This table reports the exact metrics exported by the primary training run described in the main text ($K{=}6$, attention aggregation, section-level split with train/validation/test on UC6, UC7 and UC1; challenge image identifiers UC6\_I, UC7\_I, UC1\_I).
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{Field} & \textbf{Value} \\
+        \midrule
+        train\_image / val\_image / test\_image & UC6 / UC7 / UC1 \\
+        val\_fraction / test\_fraction & 0.2 / 0.1 \\
+        train\_size / val\_size / test\_size & 223781 / 28941 / 20253 \\
+        expr\_val\_pearson & 0.275301099443669 \\
+        expr\_test\_pearson & 0.2219585618143456 \\
+        expr\_test\_spearman & 0.17378784733233915 \\
+        expr\_test\_mae & 0.3434191346168518 \\
+        expr\_test\_rmse & 0.9684327244758606 \\
+        test\_accuracy & 0.6335851478793265 \\
+        test\_f1\_macro & 0.543594514620344 \\
+        test\_f1\_weighted & 0.6259370105178355 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Extended Data Table 2}
+Gene-level PCC distribution on UC1 test split.
+
+To complement the mean PCC reported in the main text, we computed gene-level Pearson and Spearman coefficients and absolute errors for all 460 genes on the UC1\_I test subset ($n=20{,}253$ cells; 10\% of cells from that section under the fixed split). Targets are per-gene $z$-scores (same space as the Phase~A loss). The distribution had mean PCC 0.2220, median PCC 0.2011 and standard deviation 0.1540.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabular}{lr}
+        \toprule
+        \textbf{Statistic} & \textbf{Value} \\
+        \midrule
+        Number of test cells & 20,253 \\
+        Number of genes & 460 \\
+        Mean PCC across genes & 0.2220 \\
+        Median PCC across genes & 0.2011 \\
+        Standard deviation of gene-level PCC & 0.1540 \\
+        Mean Spearman across genes & 0.1738 \\
+        Median Spearman across genes & 0.1550 \\
+        MAE (all cells $\times$ genes, $z$-score) & 0.3434 \\
+        RMSE (all cells $\times$ genes, $z$-score) & 0.9684 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Extended Data Table 3}
+Per-class classification metrics (UC1 test).
+
+Per-class metrics for the primary Phase~B endpoint (\method{} on predicted expression; UC1 test cells, $n{=}20{,}253$). Balanced accuracy (0.552) equals the macro-averaged recall.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabular}{lrrrr}
+        \toprule
+        \textbf{Cell type} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Support} \\
+        \midrule
+        B cells & 0.516 & 0.738 & 0.607 & 2915 \\
+        Endothelial cells & 0.465 & 0.565 & 0.510 & 1517 \\
+        Epithelial cells & 0.806 & 0.884 & 0.843 & 1138 \\
+        Fibroblasts & 0.496 & 0.486 & 0.491 & 2659 \\
+        Glia cells & 0.405 & 0.320 & 0.357 & 497 \\
+        Lymphatic endothelial cells & 0.181 & 0.081 & 0.112 & 161 \\
+        Myeloid cells & 0.642 & 0.422 & 0.509 & 4523 \\
+        T cells & 0.583 & 0.543 & 0.563 & 2342 \\
+        Vascular smooth muscle & 0.875 & 0.928 & 0.900 & 4501 \\
+        \midrule
+        \textbf{Macro avg} & 0.552 & 0.552 & 0.544 & 20{,}253 \\
+        \textbf{Weighted avg} & 0.636 & 0.634 & 0.626 & 20{,}253 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Extended Data Table 4}
+Cell counts by type (UC6 train vs. UC1 test).
+
+Counts after filtering to cells with paired patches and in-house lineage labels under the fixed split (seed 42). The challenge release did not include finished cell-type annotations; labels follow the integrative curation pipeline in Methods (Section~\ref{sec:expr_annotation}).
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabular}{lrr}
+        \toprule
+        \textbf{Cell type} & \textbf{$n$ UC6 train} & \textbf{$n$ UC1 test} \\
+        \midrule
+        Myeloid cells & 21{,}252 & 4523 \\
+        Vascular smooth muscle & 23{,}822 & 4501 \\
+        B cells & 42{,}324 & 2915 \\
+        Fibroblasts & 30{,}082 & 2659 \\
+        T cells & 39{,}378 & 2342 \\
+        Endothelial cells & 24{,}823 & 1517 \\
+        Epithelial cells & 34{,}884 & 1138 \\
+        Glia cells & 5330 & 497 \\
+        Lymphatic endothelial cells & 1886 & 161 \\
+        \midrule
+        \textbf{Total} & \textbf{223{,}781} & \textbf{20{,}253} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Extended Data Table 5}
+\begin{table}[htbp]
+    \centering
+    \caption{\textbf{Extended Data Table 5 | }Architecture details and hyperparameters of \method{} Phase~A.}
+    \label{tab:architecture}
+    \small
+    \begin{tabular}{lll}
+        \toprule
+        \textbf{Component} & \textbf{Configuration} & \textbf{Output Dimension} \\
+        \midrule
+        \multicolumn{3}{l}{\textit{Visual Feature Extraction}} \\
+        \midrule
+        Backbone & ConvNeXt-Tiny (ImageNet pretrained) & 768 \\
+        Global Average Pooling & Spatial mean & 768 \\
+        Generalised Mean Pooling & Learnable $p$ (init=3.0) & 768 \\
+        Multi-scale Features & GAP $\|$ GeM concatenation & 1536 \\
+        \midrule
+        \multicolumn{3}{l}{\textit{Attention Mechanism}} \\
+        \midrule
+        Query Projection & Linear($W_Q$) & 1536 \\
+        Key Projection & Linear($W_K$) & 1536 \\
+        Value Projection & Linear($W_V$) & 1536 \\
+        Attention Type & Scaled dot-product & --- \\
+        \midrule
+        \multicolumn{3}{l}{\textit{Expression Prediction}} \\
+        \midrule
+        Input & Target features $\|$ Context & 3072 \\
+        Hidden Layer & Linear + ReLU + Dropout(0.1) & 512 \\
+        Output Layer & Linear & 460 \\
+        Gene Block & 2$\times$(Linear + GELU + Linear) + Residual & 460 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Extended Data Table 6}
+\begin{table}[htbp]
+    \centering
+    \caption{\textbf{Extended Data Table 6 | }Data augmentation parameters for training.}
+    \label{tab:augmentation}
+    \small
+    \begin{tabular}{lll}
+        \toprule
+        \textbf{Transformation} & \textbf{Parameter} & \textbf{Value} \\
+        \midrule
+        Horizontal Flip & Probability & 0.5 \\
+        Vertical Flip & Probability & 0.5 \\
+        Random Rotation & Max angle & $\pm5^\circ$ \\
+        Color Jitter & Brightness & $\pm0.03$ \\
+        Color Jitter & Contrast & $\pm0.03$ \\
+        Color Jitter & Saturation & $\pm0.03$ \\
+        Color Jitter & Hue & $\pm0.01$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Extended Data Table 7}
+\begin{table}[htbp]
+    \centering
+    \caption{\textbf{Extended Data Table 7 | }Comparison of \method{} with related methods for spatial gene expression prediction.}
+    \label{tab:comparison}
+    \scriptsize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{lccccccc}
+        \toprule
+        \textbf{Method} & \textbf{Resolution} & \textbf{H\&E} & \textbf{Spatial Neigh.} & \textbf{Pos. Enc.} & \textbf{Attention} & \textbf{K} & \textbf{Backbone} \\
+        \midrule
+        ST-Net & Spot & \checkmark & \texttimes & \texttimes & \texttimes & --- & DenseNet \\
+        HisToGene & Spot & \checkmark & \texttimes & Learned & \checkmark & --- & ViT \\
+        His2ST & Spot & \checkmark & \checkmark & Distance & \checkmark & 4 & CNN+Spatial \\
+        THItoGene & Spot & \checkmark & \checkmark & Distance & \checkmark & 4 & DynConv+Attn \\
+        HGGEP & Spot & \checkmark & \checkmark & Dist+Pos & \texttimes & K & Hyper \\
+        BLEEP & Spot & \checkmark & \texttimes & \texttimes & \texttimes & --- & Contrastive \\
+        DANet & Spot & \checkmark & \texttimes & \texttimes & \texttimes & --- & SSM \\
+        PixNet & Dense & \checkmark & \texttimes & \texttimes & \texttimes & --- & UNet \\
+        HEIST & Cell & \texttimes & \checkmark & Sinusoidal & \checkmark & K & Transformer \\
+        GHIST & Cell & \checkmark & \texttimes & \texttimes & \checkmark & --- & Multitask \\
+        HistoCell & Cell & \checkmark & \checkmark & \texttimes & \texttimes & --- & Weakly-sup \\
+        SciSt & Cell & \checkmark & \texttimes & \texttimes & \checkmark & --- & ResNet+SAM \\
+        sCellST & Cell & \checkmark & \texttimes & \texttimes & \texttimes & --- & MIL \\
+        ROSIE$^\dagger$ & Cell & \checkmark & \texttimes & \texttimes & \texttimes & --- & ConvNeXt \\
+        \textbf{\method{}} & \textbf{Cell} & \checkmark & \checkmark & \texttimes & \checkmark & \textbf{6} & \textbf{ConvNeXt} \\
+        \bottomrule
+        \multicolumn{8}{l}{\footnotesize $^\dagger$ROSIE predicts protein expression (50 biomarkers) rather than gene expression.}
+    \end{tabular}
+\end{table}
+
+\subsection{Extended Data Table 8}
+\begin{table}[htbp]
+    \centering
+    \caption{\textbf{Extended Data Table 8 | }Illustrative literature context for histology-to-expression PCC (settings differ; not a head-to-head benchmark).}
+    \label{tab:results_comparison}
+    \scriptsize
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Method} & \textbf{PCC (context)} & \textbf{\# Genes} \\
+        \midrule
+        ST-Net \cite{he2020integrating} & $\sim$0.15--0.25$^*$ & 785 \\
+        HisToGene \cite{pang2021leveraging} & $\sim$0.15--0.25$^*$ & 785 \\
+        His2ST \cite{zeng2022his2st} & $\sim$0.20--0.26$^*$ & 785 \\
+        THItoGene \cite{jia2024thigtogene} & $\sim$0.20--0.25$^*$ & 785 \\
+        EGNv2$^\dagger$ \cite{wang2025benchmarking} & 0.28 & 785 \\
+        DeepPT$^\dagger$ \cite{wang2025benchmarking} & $\sim$0.25--0.31$^*$ & 785 \\
+        BLEEP \cite{xie2023bleep} & $\sim$0.25$^*$ & 3467 \\
+        GHIST \cite{fu2025ghist} & 0.16 (spot); $\sim$0.6--0.7 (SVGs) & 280--377 \\
+        sCellST \cite{chadoutaud2025scellst} & $\sim$0.20 (HVGs) & 50--500 \\
+        \midrule
+        \rowcolor{gray!15}
+        \textbf{\method{}} (UC6$\rightarrow$UC1 test) & \textbf{0.222} & \textbf{460} \\
+        \bottomrule
+    \end{tabular}
+    \begin{tablenotes}
+        \footnotesize
+        \item $^*$Approximate range from benchmark \cite{wang2025benchmarking} (HER2+ ST dataset). $^\dagger$EGNv2 and DeepPT values reproduced from the benchmark compilation. \method{}: mean per-gene PCC on UC1 test subset (Section~\ref{sec:experimental_design}).
+    \end{tablenotes}
+\end{table}
+
+\subsection{Extended Data Table 9}
+\begin{table}[htbp]
+    \centering
+    \caption{\textbf{Extended Data Table 9 | }Ten genes with highest per-gene PCC on UC1 test cells.}
+    \label{tab:gene_pcc_top}
+    \small
+    \begin{tabular}{llr}
+        \toprule
+        \textbf{Rank} & \textbf{Gene} & \textbf{PCC} \\
+        \midrule
+        1 & TAGLN & 0.8272 \\
+        2 & MYLK & 0.8182 \\
+        3 & DES & 0.7998 \\
+        4 & ACTA2 & 0.7323 \\
+        5 & TPM2 & 0.7020 \\
+        6 & EPCAM & 0.6925 \\
+        7 & KRT19 & 0.6119 \\
+        8 & DMBT1 & 0.6087 \\
+        9 & DUOX2 & 0.5692 \\
+        10 & PLN & 0.5690 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Extended Data Table 10}
+\begin{table}[htbp]
+    \centering
+    \caption{\textbf{Extended Data Table 10 | }Top ten differentially expressed genes per annotated lineage. Genes are ranked by \texttt{sc.tl.rank\_genes\_groups} score for each lineage against all other cells in the seven integrated Xenium samples (Methods). These are the genes examined during manual assignment of the 13 Leiden clusters to nine lineages; canonical markers (for example \textit{CD79A}, \textit{CD3D}, \textit{EPCAM}, \textit{DCN}, \textit{PROX1}, \textit{S100B}, \textit{ACTA2}) appear among them. Genes may recur across related lineages (for example \textit{VIM}, \textit{TIMP3}); assignment relied on the combined pattern, not on any single gene.}
+    \label{tab:markers}
+    \small
+    \begin{tabular}{lp{10.5cm}}
+        \toprule
+        \textbf{Lineage} & \textbf{Top ten differentially expressed genes (ranked)} \\
+        \midrule
+        B Cells & \textit{CD79A, XBP1, IGHG1, IGHG2, IGHM, IGHG4, IGHG3, CXCR4, SEC11C, CD38} \\
+        T Cells & \textit{PTPRC, TRAC, ETS1, IL7R, CXCR4, CD3D, CD3G, CD247, IKZF1, CD69} \\
+        Myeloid Cells & \textit{FCER1G, CD163, HLA-DRA, HLA-DPA1, HLA-DMB, ZEB2, ITGAX, IFNGR1, C1QA, CSF1R} \\
+        Epithelial Cells & \textit{EPCAM, KRT19, NXPE1, ITM2C, UGT2B17, CA2, CEACAM1, DMBT1, SELENBP1, MYH14} \\
+        Fibroblasts & \textit{DCN, COL6A3, CXCL12, PDGFRA, C3, MGP, COL14A1, VIM, C7, IL6ST} \\
+        Endothelial Cells & \textit{A2M, VIM, TIMP3, MCAM, CAV1, PLVAP, NOTCH3, SPRY1, AQP1, TM4SF1} \\
+        Lymphatic Endothelial Cells & \textit{PROX1, TFPI, PPFIBP1, TIMP3, VIM, MAF, TAL1, IL6ST, PODXL, TM4SF1} \\
+        Glia & \textit{GPM6B, S100B, PLP1, VIM, MPZ, CD9, AHR, NCAM1, TIMP3, AFAP1L2} \\
+        Vascular Smooth Muscle & \textit{TAGLN, MYLK, DES, TPM2, ACTA2, COL4A2, PLN, MCAM, MEIS1, CAV1} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\end{appendices}
+
+\clearpage
+
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\burl{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\providecommand{\bibinfo}[2]{#2}
+\providecommand{\eprint}[2][]{\url{#2}}
+\providecommand{\doi}[1]{\url{https://doi.org/#1}}
+\bibcommenthead
+
+\bibitem{rao2021exploring}
+\bibinfo{author}{Rao, A.}, \bibinfo{author}{Barkley, D.},
+  \bibinfo{author}{Fran{\c{c}}a, G.~S.} \& \bibinfo{author}{Yanai, I.}
+\newblock \bibinfo{title}{Exploring tissue architecture using spatial
+  transcriptomics}.
+\newblock \emph{\bibinfo{journal}{Nature}} \textbf{\bibinfo{volume}{596}},
+  \bibinfo{pages}{211--220} (\bibinfo{year}{2021}).
+
+\bibitem{moses2022museum}
+\bibinfo{author}{Moses, L.} \& \bibinfo{author}{Pachter, L.}
+\newblock \bibinfo{title}{Museum of spatial transcriptomics}.
+\newblock \emph{\bibinfo{journal}{Nature Methods}}
+  \textbf{\bibinfo{volume}{19}}, \bibinfo{pages}{534--546}
+  (\bibinfo{year}{2022}).
+
+\bibitem{pai2019histologic}
+\bibinfo{author}{Pai, R.~K.} \emph{et~al.}
+\newblock \bibinfo{title}{The emerging role of histologic disease activity
+  assessment in ulcerative colitis}.
+\newblock \emph{\bibinfo{journal}{Gastrointestinal Endoscopy}}
+  \textbf{\bibinfo{volume}{88}}, \bibinfo{pages}{887--898}
+  (\bibinfo{year}{2018}).
+
+\bibitem{smillie2019colon}
+\bibinfo{author}{Smillie, C.~S.} \emph{et~al.}
+\newblock \bibinfo{title}{Intra- and inter-cellular rewiring of the human colon
+  during ulcerative colitis}.
+\newblock \emph{\bibinfo{journal}{Cell}} \textbf{\bibinfo{volume}{178}},
+  \bibinfo{pages}{714--730.e22} (\bibinfo{year}{2019}).
+
+\bibitem{hickey2023intestine}
+\bibinfo{author}{Hickey, J.~W.} \emph{et~al.}
+\newblock \bibinfo{title}{Organization of the human intestine at single-cell
+  resolution}.
+\newblock \emph{\bibinfo{journal}{Nature}} \textbf{\bibinfo{volume}{619}},
+  \bibinfo{pages}{572--584} (\bibinfo{year}{2023}).
+
+\bibitem{wang2025benchmarking}
+\bibinfo{author}{Wang, C.} \emph{et~al.}
+\newblock \bibinfo{title}{Benchmarking the translational potential of spatial
+  gene expression prediction from histology}.
+\newblock \emph{\bibinfo{journal}{Nature Communications}}
+  \textbf{\bibinfo{volume}{16}}, \bibinfo{pages}{1544} (\bibinfo{year}{2025}).
+
+\bibitem{he2020integrating}
+\bibinfo{author}{He, B.}, \bibinfo{author}{Bergenstråhle, L.},
+  \bibinfo{author}{Stenbeck, L.} \emph{et~al.}
+\newblock \bibinfo{title}{Integrating spatial gene expression and breast tumour
+  morphology via deep learning}.
+\newblock \emph{\bibinfo{journal}{Nature Biomedical Engineering}}
+  \textbf{\bibinfo{volume}{4}}, \bibinfo{pages}{827--834}
+  (\bibinfo{year}{2020}).
+
+\bibitem{zeng2022his2st}
+\bibinfo{author}{Zeng, Y.}, \bibinfo{author}{Wei, Z.}, \bibinfo{author}{Yu, W.}
+  \emph{et~al.}
+\newblock \bibinfo{title}{Spatial transcriptomics prediction from histology
+  jointly through transformer and graph neural networks}.
+\newblock \emph{\bibinfo{journal}{Briefings in Bioinformatics}}
+  \textbf{\bibinfo{volume}{23}}, \bibinfo{pages}{bbac297}
+  (\bibinfo{year}{2022}).
+
+\bibitem{chadoutaud2025scellst}
+\bibinfo{author}{Chadoutaud, L.}, \bibinfo{author}{Lerousseau, M.},
+  \bibinfo{author}{Herrero-Saboya, D.} \emph{et~al.}
+\newblock \bibinfo{title}{scellst predicts single-cell gene expression from
+  h\&e images}.
+\newblock \emph{\bibinfo{journal}{Nature Communications}}
+  (\bibinfo{year}{2025}).
+\newblock \bibinfo{note}{In press}.
+
+\bibitem{fu2025ghist}
+\bibinfo{author}{Fu, X.} \emph{et~al.}
+\newblock \bibinfo{title}{Spatial gene expression at single-cell resolution
+  from histology using deep learning with ghist}.
+\newblock \emph{\bibinfo{journal}{Nature Methods}}
+  \textbf{\bibinfo{volume}{22}}, \bibinfo{pages}{1900--1910}
+  (\bibinfo{year}{2025}).
+
+\bibitem{janesick2023high}
+\bibinfo{author}{Janesick, A.} \emph{et~al.}
+\newblock \bibinfo{title}{High resolution mapping of the tumor microenvironment
+  using integrated single-cell, spatial and in situ analysis}.
+\newblock \emph{\bibinfo{journal}{Nature Communications}}
+  \textbf{\bibinfo{volume}{14}}, \bibinfo{pages}{8353} (\bibinfo{year}{2023}).
+
+\bibitem{traag2019leiden}
+\bibinfo{author}{Traag, V.~A.}, \bibinfo{author}{Waltman, L.} \&
+  \bibinfo{author}{van Eck, N.~J.}
+\newblock \bibinfo{title}{From louvain to leiden: guaranteeing well-connected
+  communities}.
+\newblock \emph{\bibinfo{journal}{Scientific Reports}}
+  \textbf{\bibinfo{volume}{9}}, \bibinfo{pages}{5233} (\bibinfo{year}{2019}).
+
+\bibitem{wolf2018scanpy}
+\bibinfo{author}{Wolf, F.~A.}, \bibinfo{author}{Angerer, P.} \&
+  \bibinfo{author}{Theis, F.~J.}
+\newblock \bibinfo{title}{Scanpy: large-scale single-cell gene expression data
+  analysis}.
+\newblock \emph{\bibinfo{journal}{Genome Biology}}
+  \textbf{\bibinfo{volume}{19}}, \bibinfo{pages}{15} (\bibinfo{year}{2018}).
+
+\bibitem{korsunsky2019harmony}
+\bibinfo{author}{Korsunsky, I.} \emph{et~al.}
+\newblock \bibinfo{title}{Fast, sensitive and accurate integration of
+  single-cell data with {Harmony}}.
+\newblock \emph{\bibinfo{journal}{Nature Methods}}
+  \textbf{\bibinfo{volume}{16}}, \bibinfo{pages}{1289--1296}
+  (\bibinfo{year}{2019}).
+
+\bibitem{kaur2025prestige}
+\bibinfo{author}{Gupta, S.}, \bibinfo{author}{Kaur, M.},
+  \bibinfo{author}{Kumar, A.} \& \bibinfo{author}{Ceccarelli, M.}
+\newblock \bibinfo{title}{{PRESTIGE-ST}: Patch resolution and encoder
+  {ST}rategies for inference of gene expression from spatial transcriptomics}.
+\newblock \emph{\bibinfo{journal}{bioRxiv}}  (\bibinfo{year}{2025}).
+\newblock \bibinfo{note}{Preprint; analyses patch sizes on the {Xenium}-based
+  {AMLC} colon dataset}.
+
+\bibitem{liu2022convnet}
+\bibinfo{author}{Liu, Z.} \emph{et~al.}
+\newblock \bibinfo{title}{A convnet for the 2020s}.
+\newblock \emph{\bibinfo{journal}{Proceedings of the IEEE/CVF Conference on
+  Computer Vision and Pattern Recognition}} \bibinfo{pages}{11976--11986}
+  (\bibinfo{year}{2022}).
+
+\bibitem{deng2009imagenet}
+\bibinfo{author}{Deng, J.} \emph{et~al.}
+\newblock \bibinfo{title}{Imagenet: A large-scale hierarchical image database}.
+\newblock \emph{\bibinfo{journal}{IEEE Conference on Computer Vision and
+  Pattern Recognition}} \bibinfo{pages}{248--255} (\bibinfo{year}{2009}).
+
+\bibitem{radenovic2018fine}
+\bibinfo{author}{Radenovi{\'c}, F.}, \bibinfo{author}{Tolias, G.} \&
+  \bibinfo{author}{Chum, O.}
+\newblock \bibinfo{title}{Fine-tuning cnn image retrieval with no human
+  annotation}.
+\newblock \emph{\bibinfo{journal}{IEEE Transactions on Pattern Analysis and
+  Machine Intelligence}} \textbf{\bibinfo{volume}{41}},
+  \bibinfo{pages}{1655--1668} (\bibinfo{year}{2018}).
+
+\bibitem{vaswani2017attention}
+\bibinfo{author}{Vaswani, A.} \emph{et~al.}
+\newblock \bibinfo{title}{Attention is all you need}.
+\newblock \emph{\bibinfo{journal}{Advances in Neural Information Processing
+  Systems}} \textbf{\bibinfo{volume}{30}} (\bibinfo{year}{2017}).
+
+\bibitem{ilse2018attention}
+\bibinfo{author}{Ilse, M.}, \bibinfo{author}{Tomczak, J.} \&
+  \bibinfo{author}{Welling, M.}
+\newblock \bibinfo{title}{Attention-based deep multiple instance learning}.
+\newblock \emph{\bibinfo{journal}{International Conference on Machine
+  Learning}} \bibinfo{pages}{2127--2136} (\bibinfo{year}{2018}).
+
+\bibitem{paszke2019pytorch}
+\bibinfo{author}{Paszke, A.}, \bibinfo{author}{Gross, S.},
+  \bibinfo{author}{Massa, F.} \emph{et~al.}
+\newblock \bibinfo{title}{Pytorch: An imperative style, high-performance deep
+  learning library}.
+\newblock \emph{\bibinfo{journal}{Advances in Neural Information Processing
+  Systems}} \textbf{\bibinfo{volume}{32}} (\bibinfo{year}{2019}).
+
+\bibitem{pang2021leveraging}
+\bibinfo{author}{Pang, M.}, \bibinfo{author}{Su, K.} \& \bibinfo{author}{Li,
+  M.}
+\newblock \bibinfo{title}{Leveraging information in spatial transcriptomics to
+  predict super-resolution gene expression from histology images in tumors}.
+\newblock \emph{\bibinfo{journal}{bioRxiv}}  (\bibinfo{year}{2021}).
+
+\bibitem{jia2024thigtogene}
+\bibinfo{author}{Jia, Y.}, \bibinfo{author}{Liu, J.}, \bibinfo{author}{Chen,
+  L.}, \bibinfo{author}{Zhao, T.} \& \bibinfo{author}{Wang, Y.}
+\newblock \bibinfo{title}{Thitogene: a deep learning method for predicting
+  spatial transcriptomics from histological images}.
+\newblock \emph{\bibinfo{journal}{Briefings in Bioinformatics}}
+  \textbf{\bibinfo{volume}{25}}, \bibinfo{pages}{bbad464}
+  (\bibinfo{year}{2024}).
+
+\bibitem{xie2023bleep}
+\bibinfo{author}{Xie, R.}, \bibinfo{author}{Pang, K.}, \bibinfo{author}{Chung,
+  S.}, \bibinfo{author}{Bader, G.~D.} \& \bibinfo{author}{Wang, B.}
+\newblock \bibinfo{title}{Spatially resolved gene expression prediction from
+  h\&e histology images via bi-modal contrastive learning}.
+\newblock \emph{\bibinfo{journal}{Advances in Neural Information Processing
+  Systems}} \textbf{\bibinfo{volume}{36}}, \bibinfo{pages}{70626--70637}
+  (\bibinfo{year}{2023}).
+
+\end{thebibliography}
+
+\end{document}

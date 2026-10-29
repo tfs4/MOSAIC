@@ -1,10 +1,14 @@
 # MOSAIC - Morphology-Oriented Spatial Attention for Inferring Cell Expression
 
+**Paper snapshot: tag [`v1.1.0`](https://github.com/tfs4/MOSAIC/releases/tag/v1.1.0), branch `paper/v1`.**
+See [`paper/README.md`](paper/README.md) for the frozen protocol and metrics.
+Development after the article lives on `main` (v2); new runs go in `results/v2/`.
+
 Code accompanying the paper
 
 > **Morphology-Oriented Spatial Attention for Inferring Cell Expression.**
 > T. Fernandes de Sousa, C. Camilo, H. T. I. Nakaya, D. Fernandes de Sousa, A. Simizo, M. C. C. Morais, M. F. Vesco, G. R. de-Mira.
-> *Scientific Reports* (under review).
+> *Scientific Reports* (2026).
 
 MOSAIC predicts a 460-gene Xenium expression profile for every nucleus of an H&E slide from
 the cell's own 128x128 patch plus the patches of its **K = 6 spatial nearest neighbours**
@@ -20,8 +24,8 @@ positions  ─┘   shared encoder            (target = query)                  
 ```
 
 Reported results (UC6 train, UC7 20 % val, UC1 10 % test, seed 42):
-mean per-gene PCC **0.205** on 20,253 held-out cells; lineage accuracy **0.599**,
-macro-F1 **0.514**, weighted-F1 **0.593** (chance 0.111, majority class 0.378).
+mean per-gene PCC **0.222**, Spearman **0.174** on 20,253 held-out cells; lineage accuracy **0.634**,
+macro-F1 **0.544**, weighted-F1 **0.626** (chance 0.111, majority class 0.144).
 
 ---
 
@@ -52,7 +56,10 @@ MOSAIC/
 ├── experimental/                variants NOT used in the paper (patch pre-processing)
 ├── tools/download_datasets_gdrive.py   internal helper to fetch prepared data on our servers
 ├── data/                        (git-ignored) prepared slides - see data/README.md
-├── results/                     (git-ignored) outputs - see results/README.md
+├── paper/                       frozen Scientific Reports protocol and metrics (tag v1.1.0)
+├── scientific_reports/          manuscript sources and response letter
+├── retorno_usp/                 lineage-annotation materials used in the revision
+├── results/                     paper run tables (see paper/README.md); v2 runs in results/v2/
 ├── .gitignore
 ├── requirements.txt
 ├── CITATION.cff

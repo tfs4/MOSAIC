@@ -1,0 +1,91 @@
+group,names
+B Cells,CD79A
+B Cells,XBP1
+B Cells,IGHG1
+B Cells,IGHG2
+B Cells,IGHM
+B Cells,IGHG4
+B Cells,IGHG3
+B Cells,CXCR4
+B Cells,SEC11C
+B Cells,CD38
+Endothelial Cells,A2M
+Endothelial Cells,VIM
+Endothelial Cells,TIMP3
+Endothelial Cells,MCAM
+Endothelial Cells,CAV1
+Endothelial Cells,PLVAP
+Endothelial Cells,NOTCH3
+Endothelial Cells,SPRY1
+Endothelial Cells,AQP1
+Endothelial Cells,TM4SF1
+Epithelial Cells,EPCAM
+Epithelial Cells,KRT19
+Epithelial Cells,NXPE1
+Epithelial Cells,ITM2C
+Epithelial Cells,UGT2B17
+Epithelial Cells,CA2
+Epithelial Cells,CEACAM1
+Epithelial Cells,DMBT1
+Epithelial Cells,SELENBP1
+Epithelial Cells,MYH14
+Fibroblasts,DCN
+Fibroblasts,COL6A3
+Fibroblasts,CXCL12
+Fibroblasts,PDGFRA
+Fibroblasts,C3
+Fibroblasts,MGP
+Fibroblasts,COL14A1
+Fibroblasts,VIM
+Fibroblasts,C7
+Fibroblasts,IL6ST
+Glia Cells,GPM6B
+Glia Cells,S100B
+Glia Cells,PLP1
+Glia Cells,VIM
+Glia Cells,MPZ
+Glia Cells,CD9
+Glia Cells,AHR
+Glia Cells,NCAM1
+Glia Cells,TIMP3
+Glia Cells,AFAP1L2
+Lymphatic Endothelial Cells,PROX1
+Lymphatic Endothelial Cells,TFPI
+Lymphatic Endothelial Cells,PPFIBP1
+Lymphatic Endothelial Cells,TIMP3
+Lymphatic Endothelial Cells,VIM
+Lymphatic Endothelial Cells,MAF
+Lymphatic Endothelial Cells,TAL1
+Lymphatic Endothelial Cells,IL6ST
+Lymphatic Endothelial Cells,PODXL
+Lymphatic Endothelial Cells,TM4SF1
+Myeloid Cells,FCER1G
+Myeloid Cells,CD163
+Myeloid Cells,HLA-DRA
+Myeloid Cells,HLA-DPA1
+Myeloid Cells,HLA-DMB
+Myeloid Cells,ZEB2
+Myeloid Cells,ITGAX
+Myeloid Cells,IFNGR1
+Myeloid Cells,C1QA
+Myeloid Cells,CSF1R
+T Cells,PTPRC
+T Cells,TRAC
+T Cells,ETS1
+T Cells,IL7R
+T Cells,CXCR4
+T Cells,CD3D
+T Cells,CD3G
+T Cells,CD247
+T Cells,IKZF1
+T Cells,CD69
+Vascular Smooth Muscle,TAGLN
+Vascular Smooth Muscle,MYLK
+Vascular Smooth Muscle,DES
+Vascular Smooth Muscle,TPM2
+Vascular Smooth Muscle,ACTA2
+Vascular Smooth Muscle,COL4A2
+Vascular Smooth Muscle,PLN
+Vascular Smooth Muscle,MCAM
+Vascular Smooth Muscle,MEIS1
+Vascular Smooth Muscle,CAV1

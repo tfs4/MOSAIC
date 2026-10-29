@@ -1,0 +1,25 @@
+# Changelog
+
+## 1.1.0 — paper snapshot
+
+Frozen experiment used in the Scientific Reports article.
+
+- Primary protocol: K = 6, attention, seed 42, UC6 / UC7 20 % / UC1 10 %.
+- Primary metrics: PCC 0.222, Spearman 0.174, accuracy 0.634, macro F1 0.544.
+- Seed sweep (0, 20, 42) and neighbourhood / mean-pooling ablations archived
+  under `results/`.
+- Revised manuscript, response letter and USP annotation materials archived
+  under `scientific_reports/` and `retorno_usp/`.
+- Git tag `v1.1.0`, branch `paper/v1`.
+
+## 1.0.2
+
+Title, authors and Zenodo-compatible `CITATION.cff`.
+
+## 1.0.1
+
+`CITATION.cff` fields accepted by Zenodo.
+
+## 1.0.0
+
+First public training code and reproduction tutorial.

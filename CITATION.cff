@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "Morphology-Oriented Spatial Attention for Inferring Cell Expression"
-version: 1.0.0
+version: 1.1.0
 license: "MIT"
 type: software
 abstract: "MOSAIC predicts a 460-gene Xenium expression profile and a nine-class lineage label from H&E histology patches and K spatial neighbours."

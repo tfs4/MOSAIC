@@ -1,0 +1,5 @@
+Title
+UMAP visualization of Leiden clusters and annotated cell lineages across seven Xenium samples
+
+Legend
+UMAP visualization of 1,089,822 cells from seven integrated Xenium samples. Each point represents a cell. The neighborhood graph was constructed using 15 neighbors from 30 Harmony-corrected principal components, with sample identity as the batch covariate. Leiden clustering at resolution 0.2 identified 13 clusters, labeled numerically from 0 to 12. Colors indicate the nine annotated cell lineages; clusters assigned to the same lineage share a color. Clusters 6 and 7 were annotated as B cells, clusters 0 and 11 as vascular smooth muscle, and clusters 5, 9, and 10 were grouped as myeloid cells. All cells are shown.
