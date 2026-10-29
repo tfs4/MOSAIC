@@ -1,0 +1,109 @@
+{
+  "dataset": "MahmoodLab/hest",
+  "hf_repo_type": "dataset",
+  "license": "CC BY-NC-SA 4.0",
+  "notes": [
+    "Do not mix HEST slides into the paper 460-gene training head.",
+    "Use nucleus-centred 128 px crops reconstructed from WSI + xenium_seg + transcripts.",
+    "HEST patches/ are 224 px spot tiles at 0.5 um/px and are not MOSAIC inputs.",
+    "TENX127 is mouse colon and is excluded.",
+    "TENX147, TENX148 and TENX149 are the same donor (Patient 1); keep one of them.",
+    "Phase B is not run: HEST has no AMLC nine-lineage labels."
+  ],
+  "exclude_ids": ["TENX127"],
+  "same_donor": {
+    "crc_patient1": ["TENX147", "TENX148", "TENX149"]
+  },
+  "presets": {
+    "first": ["TENX114", "TENX111"],
+    "colon": ["TENX114", "TENX111", "TENX139", "TENX147"]
+  },
+  "samples": {
+    "TENX114": {
+      "organ": "colon",
+      "disease": "healthy",
+      "species": "human",
+      "oncotree_code": null,
+      "panel": "Xenium Human Colon Gene Expression",
+      "role": "external_test_healthy",
+      "pixel_size_um_estimated": 0.13688213618212405,
+      "pixel_size_um_embedded": 0.2125
+    },
+    "TENX111": {
+      "organ": "colon",
+      "disease": "crc",
+      "species": "human",
+      "oncotree_code": "COAD",
+      "panel": "Xenium Human Colon Gene Expression + add-on",
+      "role": "external_test_crc",
+      "pixel_size_um_estimated": 0.27380476668712855,
+      "pixel_size_um_embedded": 0.2125
+    },
+    "TENX139": {
+      "organ": "colon",
+      "disease": "crc",
+      "species": "human",
+      "oncotree_code": "COADREAD",
+      "panel": "Xenium Human Immuno-Oncology + custom add-on",
+      "role": "external_test_crc_io",
+      "pixel_size_um_estimated": 0.2737406177714192,
+      "pixel_size_um_embedded": 0.2737729584976348
+    },
+    "TENX147": {
+      "organ": "colon",
+      "disease": "crc",
+      "species": "human",
+      "oncotree_code": "COAD",
+      "panel": "Xenium (Patient 1, P5 CRC)",
+      "role": "external_test_crc_patient1",
+      "donor": "crc_patient1",
+      "pixel_size_um_estimated": 0.24970220990846967,
+      "pixel_size_um_embedded": 0.27377537196148694
+    },
+    "TENX148": {
+      "organ": "colon",
+      "disease": "crc",
+      "species": "human",
+      "oncotree_code": "COAD",
+      "panel": "Xenium (Patient 1, P2 CRC)",
+      "role": "skip_same_donor",
+      "donor": "crc_patient1",
+      "pixel_size_um_estimated": 0.27376035716359765,
+      "pixel_size_um_embedded": 0.27377618895112676
+    },
+    "TENX149": {
+      "organ": "colon",
+      "disease": "crc",
+      "species": "human",
+      "oncotree_code": "COAD",
+      "panel": "Xenium (Patient 1, P1 CRC)",
+      "role": "skip_same_donor",
+      "donor": "crc_patient1",
+      "pixel_size_um_estimated": 0.2740308880582206,
+      "pixel_size_um_embedded": 0.2737768185611484
+    }
+  },
+  "download_assets": [
+    "wsis",
+    "st",
+    "metadata",
+    "transcripts",
+    "xenium_seg"
+  ],
+  "prepare": {
+    "img_size": 128,
+    "size_crop": 1.0,
+    "target_patch_um": 64.0,
+    "min_transcripts": 5,
+    "assign_radius_um": 15.0,
+    "crop_mode": "bbox"
+  },
+  "eval": {
+    "k_neighbors": 6,
+    "aggregation_mode": "attention",
+    "use_graph": false,
+    "log1p_normalize": true,
+    "batch_size": 64,
+    "img_size": 128
+  }
+}

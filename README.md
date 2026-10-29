@@ -35,7 +35,8 @@ macro-F1 **0.544**, weighted-F1 **0.626** (chance 0.111, majority class 0.144).
 ```
 MOSAIC/
 ├── mosaic/
-│   └── pipeline.py              core library: datasets, models, training, evaluation, CLI
+│   ├── pipeline.py              core library: datasets, models, training, evaluation, CLI
+│   └── hest_v2.py               v2 HEST download / nucleus patches / external Phase A eval
 ├── scripts/                     entry points (run from the repository root)
 │   ├── prepare_patches.py       Zarr slide -> per-cell PNG patches + manifest.csv + expr.npy
 │   ├── count_images.py          count PNG patches per slide (must total 571,011)
@@ -50,19 +51,27 @@ MOSAIC/
 │   ├── gene_level_analysis.py   per-gene PCC, top/bottom genes, abundance/variance strata
 │   ├── classification_tables.py Phase B baselines, per-class metrics, class counts
 │   ├── plot_ablation.py         ablation bar charts
-│   └── plot_neighborhood_figure.py   target cell + K neighbours figure
+│   ├── plot_neighborhood_figure.py   target cell + K neighbours figure
+│   ├── run_v2_hest.py           v2 HEST expansion (cloud entry point)
+│   ├── v2_download_hest.py      Hugging Face subset (colon Xenium)
+│   ├── v2_inspect_hest.py       gene overlap vs the 460-gene panel
+│   ├── v2_prepare_hest.py       nucleus 128 px patches from WSI + xenium_seg
+│   └── v2_eval_hest.py          paper checkpoint on the gene intersection
 ├── resources/
 │   ├── gene_panel_460.txt       gene symbols in the column order of expr.npy
-│   └── marker_genes_top10_per_cell_type.csv   curated marker genes per lineage
+│   ├── marker_genes_top10_per_cell_type.csv   curated marker genes per lineage
+│   └── v2_hest_colon.json       HEST colon Xenium preset (TENX114 / TENX111)
 ├── experimental/                variants NOT used in the paper (patch pre-processing)
 ├── tools/download_datasets_gdrive.py   internal helper to fetch prepared data on our servers
 ├── data/                        (git-ignored) prepared slides - see data/README.md
 ├── paper/                       frozen Scientific Reports protocol and metrics (tag v1.1.0)
 ├── scientific_reports/          manuscript sources and response letter
 ├── retorno_usp/                 lineage-annotation materials used in the revision
+├── cloud/v2_hest/               Docker + env for the HEST GPU run
 ├── results/                     paper run tables (see paper/README.md); v2 runs in results/v2/
 ├── .gitignore
 ├── requirements.txt
+├── requirements-v2.txt          extra deps for the HEST expansion
 ├── CITATION.cff
 └── README.md
 ```
@@ -484,10 +493,29 @@ memory reduce `--batch_size` (the learning rate `--lr_expr` may then need to be 
 accordingly) and keep `--num_workers` close to the number of CPU cores available for JPEG/PNG
 decoding, which is the usual bottleneck.
 
-## 8. Citation
+## 8. MOSAIC v2 — HEST expansion
+
+Post-paper external test of Phase A on HEST-1k human colon Xenium (TENX114,
+TENX111 by default). This is **not** extra 460-gene training data. Run on a
+GPU VM; write only under `results/v2/`. Full instructions:
+[`cloud/v2_hest/README.md`](cloud/v2_hest/README.md).
+
+```bash
+pip install -r requirements.txt -r requirements-v2.txt
+export HF_TOKEN=hf_...    # accept https://huggingface.co/datasets/MahmoodLab/hest
+bash scripts/run_v2_hest_cloud.sh
+```
+
+Local converter check (no Hugging Face, no GPU):
+
+```bash
+python scripts/v2_smoke_test.py
+```
+
+## 9. Citation
 
 See [`CITATION.cff`](CITATION.cff).
 
-## 9. License
+## 10. License
 
 MIT. See [`LICENSE`](LICENSE).

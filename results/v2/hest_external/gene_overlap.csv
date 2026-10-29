@@ -1,0 +1,3 @@
+id,disease,pixel_size_um,n_hest_genes,n_intersection,ready_for_prepare,wsi,transcripts,nucleus_seg
+TENX114,healthy,0.136882136182124,541,149,True,True,True,True
+TENX111,crc,0.2738047666871285,541,188,True,True,True,True

@@ -113,3 +113,20 @@ python scripts/verify_dataset.py --data_root data
 bounding box (`bbox-0` .. `bbox-3`) and the curated `cell_type` label (nine lineages
 obtained from Leiden clustering of the Xenium profiles and marker-based annotation; see
 the paper, Methods).
+
+## HEST-1k (v2 only)
+
+Colon Xenium slides used as an **external** Phase A test live under `data/hest/`
+and are git-ignored. They are not mixed into the paper 460-gene training set.
+See [`cloud/v2_hest/README.md`](../cloud/v2_hest/README.md).
+
+```
+data/hest/
+├── raw/                      # Hugging Face snapshot (wsis, st, transcripts, xenium_seg)
+│   ├── wsis/TENX114.tif
+│   ├── st/TENX114.h5ad
+│   ├── transcripts/TENX114_transcripts.parquet
+│   └── xenium_seg/TENX114_xenium_nucleus_seg.parquet
+└── patches/                  # MOSAIC-format 128 px nucleus crops
+    └── TENX114/{manifest.csv, expr.npy, genes.txt, Unlabelled/*.png}
+```

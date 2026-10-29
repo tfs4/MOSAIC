@@ -77,11 +77,22 @@ representation of each patch is the bottleneck.
 
 ## Priority 3 — later (data, not the encoder)
 
-Only after a feature-extraction variant is clearly better:
+HEST-1k colon Xenium is wired as an **external Phase A test** and as a source
+of extra H&E nuclei for encoder pretraining. It is not extra 460-gene
+supervision. Cloud run: [`cloud/v2_hest/README.md`](cloud/v2_hest/README.md).
+
+- Download TENX114 (healthy) and TENX111 (CRC); optional TENX139 / TENX147.
+- Reconstruct nucleus-centred 128 px patches (not the ready-made 224 px spots).
+- Score the paper checkpoint on the gene intersection. Do not run Phase B
+  without a new label transfer.
+- Exclude TENX127 (mouse). Count TENX147/148/149 as one donor.
+
+Only after a feature-extraction variant is clearly better on the frozen UC1
+split:
 
 - Rotate which patient is held out (script already exists:
   `scripts/run_slide_rotation.py`).
-- Physical coordinates (µm) if microns-per-pixel can be recovered.
+- Physical coordinates (µm) if microns-per-pixel can be recovered for AMLC.
 - Orthogonal labels (pathologist / IHC) for a subset of cells — depends on
   collaborators, not on this repo.
 
