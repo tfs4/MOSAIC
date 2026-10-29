@@ -1,8 +1,9 @@
 # MOSAIC - Morphology-Oriented Spatial Attention for Inferring Cell Expression
 
-**Paper snapshot: tag [`v1.1.0`](https://github.com/tfs4/MOSAIC/releases/tag/v1.1.0), branch `paper/v1`.**
-See [`paper/README.md`](paper/README.md) for the frozen protocol and metrics.
-Development after the article lives on `main` (v2); new runs go in `results/v2/`.
+**`main` is MOSAIC v2 (`2.0.0-dev`).** The published experiment is frozen:
+tag [`v1.1.0`](https://github.com/tfs4/MOSAIC/releases/tag/v1.1.0), branch `paper/v1`.
+Protocol and metrics: [`paper/README.md`](paper/README.md). Plan for this line: [`ROADMAP.md`](ROADMAP.md).
+New runs go in `results/v2/` — do not overwrite the paper folders.
 
 Code accompanying the paper
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased (v2, `main`)
+
+- Development line opened after the paper snapshot.
+- New experiments go under `results/v2/`; see `ROADMAP.md`.
+- Paper protocol remains frozen at tag `v1.1.0` / branch `paper/v1`.
+
 ## 1.1.0 — paper snapshot
 
 Frozen experiment used in the Scientific Reports article.
