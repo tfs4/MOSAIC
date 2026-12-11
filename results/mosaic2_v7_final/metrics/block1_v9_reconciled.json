@@ -1,0 +1,4813 @@
+{
+  "status": "DONE",
+  "generated_at": "2026-12-09T13:34:17.638628+00:00",
+  "protocol": "AMLC_3fold_1_1_1_UC1_UC6_UC7",
+  "no_retrain": true,
+  "shared_metric_function": "regression_suite",
+  "block_a": {
+    "description": "Panel A vs C reconciliation \u2014 same regression_suite on test npz",
+    "models": {
+      "convnext_tiny": {
+        "per_seed_fold": [
+          {
+            "model": "convnext_tiny",
+            "seed": 42,
+            "fold": 0,
+            "test_slide": "UC1",
+            "nll_with_const": 2.7974342463864406,
+            "nll_no_const": 1.8784957131817683,
+            "PCC": 0.22017211807574116,
+            "Spearman": 0.17947242702759544,
+            "MSE": 3.350339242332441,
+            "MAE": 0.5612278572517381,
+            "ENCE": 0.49496436047278514,
+            "n_cells": 202528,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            }
+          },
+          {
+            "model": "convnext_tiny",
+            "seed": 43,
+            "fold": 0,
+            "test_slide": "UC1",
+            "nll_with_const": 2.681455314839632,
+            "nll_no_const": 1.7625167816349594,
+            "PCC": 0.22025332102025658,
+            "Spearman": 0.1792786127690378,
+            "MSE": 3.349456886391353,
+            "MAE": 0.560798081487382,
+            "ENCE": 0.47833340858426737,
+            "n_cells": 202528,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            }
+          },
+          {
+            "model": "convnext_tiny",
+            "seed": 44,
+            "fold": 0,
+            "test_slide": "UC1",
+            "nll_with_const": 2.611342622201342,
+            "nll_no_const": 1.6924040889966694,
+            "PCC": 0.22112689537487154,
+            "Spearman": 0.17965274873218928,
+            "MSE": 3.3469998303843647,
+            "MAE": 0.5644035324036244,
+            "ENCE": 0.4856091220895403,
+            "n_cells": 202528,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            }
+          },
+          {
+            "model": "convnext_tiny",
+            "seed": 42,
+            "fold": 1,
+            "test_slide": "UC6",
+            "nll_with_const": 3.688775818623989,
+            "nll_no_const": 2.7698372854193174,
+            "PCC": 0.18022555159961642,
+            "Spearman": 0.15559971190728364,
+            "MSE": 5.149974371643154,
+            "MAE": 0.6089684097297664,
+            "ENCE": 0.5288878088090918,
+            "n_cells": 223781,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            }
+          },
+          {
+            "model": "convnext_tiny",
+            "seed": 43,
+            "fold": 1,
+            "test_slide": "UC6",
+            "nll_with_const": 3.540369146473858,
+            "nll_no_const": 2.6214306132691854,
+            "PCC": 0.18160154279827587,
+            "Spearman": 0.15751343891092376,
+            "MSE": 5.151804480276531,
+            "MAE": 0.6113299988275323,
+            "ENCE": 0.5319711308653389,
+            "n_cells": 223781,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            }
+          },
+          {
+            "model": "convnext_tiny",
+            "seed": 44,
+            "fold": 1,
+            "test_slide": "UC6",
+            "nll_with_const": 3.5096755634453563,
+            "nll_no_const": 2.590737030240683,
+            "PCC": 0.17942118403317062,
+            "Spearman": 0.15585413190389566,
+            "MSE": 5.154883750090098,
+            "MAE": 0.6099058505349211,
+            "ENCE": 0.5382174519052438,
+            "n_cells": 223781,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            }
+          },
+          {
+            "model": "convnext_tiny",
+            "seed": 42,
+            "fold": 2,
+            "test_slide": "UC7",
+            "nll_with_const": 2.753592828972645,
+            "nll_no_const": 1.8346542957679721,
+            "PCC": 0.19680707732686248,
+            "Spearman": 0.169108758972951,
+            "MSE": 3.8379208306940815,
+            "MAE": 0.575945364031385,
+            "ENCE": 0.5627769284670141,
+            "n_cells": 144702,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            }
+          },
+          {
+            "model": "convnext_tiny",
+            "seed": 43,
+            "fold": 2,
+            "test_slide": "UC7",
+            "nll_with_const": 2.741842155955132,
+            "nll_no_const": 1.8229036227504587,
+            "PCC": 0.19997417042538038,
+            "Spearman": 0.17089852536553707,
+            "MSE": 3.8335592551870894,
+            "MAE": 0.5783722018050553,
+            "ENCE": 0.5439486083512894,
+            "n_cells": 144702,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            }
+          },
+          {
+            "model": "convnext_tiny",
+            "seed": 44,
+            "fold": 2,
+            "test_slide": "UC7",
+            "nll_with_const": 2.7243182954180964,
+            "nll_no_const": 1.805379762213424,
+            "PCC": 0.19236617640151804,
+            "Spearman": 0.16662180572462817,
+            "MSE": 3.8499723674783684,
+            "MAE": 0.5736258850232263,
+            "ENCE": 0.5676142991234598,
+            "n_cells": 144702,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            }
+          }
+        ],
+        "per_seed_mean_sd_over_folds": {
+          "42": {
+            "nll_with_const": {
+              "mean": 3.0799342979943582,
+              "std": 0.5277276905774072,
+              "n": 3,
+              "ddof": 1
+            },
+            "nll_no_const": {
+              "mean": 2.160995764789686,
+              "std": 0.5277276905774076,
+              "n": 3,
+              "ddof": 1
+            },
+            "PCC": {
+              "mean": 0.19906824900074005,
+              "std": 0.020069048714673122,
+              "n": 3,
+              "ddof": 1
+            },
+            "Spearman": {
+              "mean": 0.16806029930261002,
+              "std": 0.0119708430181061,
+              "n": 3,
+              "ddof": 1
+            },
+            "MSE": {
+              "mean": 4.112744814889893,
+              "std": 0.9307619547334542,
+              "n": 3,
+              "ddof": 1
+            },
+            "MAE": {
+              "mean": 0.5820472103376299,
+              "std": 0.02444820001524897,
+              "n": 3,
+              "ddof": 1
+            },
+            "ENCE": {
+              "mean": 0.528876365916297,
+              "std": 0.03390628544529507,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "43": {
+            "nll_with_const": {
+              "mean": 2.987888872422874,
+              "std": 0.4794136862424403,
+              "n": 3,
+              "ddof": 1
+            },
+            "nll_no_const": {
+              "mean": 2.068950339218201,
+              "std": 0.4794136862424404,
+              "n": 3,
+              "ddof": 1
+            },
+            "PCC": {
+              "mean": 0.20060967808130425,
+              "std": 0.019333724225193888,
+              "n": 3,
+              "ddof": 1
+            },
+            "Spearman": {
+              "mean": 0.16923019234849956,
+              "std": 0.010978078136007503,
+              "n": 3,
+              "ddof": 1
+            },
+            "MSE": {
+              "mean": 4.111606873951658,
+              "std": 0.932789939386895,
+              "n": 3,
+              "ddof": 1
+            },
+            "MAE": {
+              "mean": 0.5835000940399898,
+              "std": 0.02565326736690224,
+              "n": 3,
+              "ddof": 1
+            },
+            "ENCE": {
+              "mean": 0.5180843826002985,
+              "std": 0.034942380330323854,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "44": {
+            "nll_with_const": {
+              "mean": 2.948445493688265,
+              "std": 0.48931101467712423,
+              "n": 3,
+              "ddof": 1
+            },
+            "nll_no_const": {
+              "mean": 2.0295069604835922,
+              "std": 0.48931101467712396,
+              "n": 3,
+              "ddof": 1
+            },
+            "PCC": {
+              "mean": 0.19763808526985338,
+              "std": 0.021346811400449132,
+              "n": 3,
+              "ddof": 1
+            },
+            "Spearman": {
+              "mean": 0.16737622878690436,
+              "std": 0.011917231488590616,
+              "n": 3,
+              "ddof": 1
+            },
+            "MSE": {
+              "mean": 4.117285315984277,
+              "std": 0.9331147979277973,
+              "n": 3,
+              "ddof": 1
+            },
+            "MAE": {
+              "mean": 0.5826450893205906,
+              "std": 0.024054620625747324,
+              "n": 3,
+              "ddof": 1
+            },
+            "ENCE": {
+              "mean": 0.5304802910394147,
+              "std": 0.04154648010107365,
+              "n": 3,
+              "ddof": 1
+            }
+          }
+        },
+        "all_9_seed_folds_mean_sd": {
+          "nll_with_const": {
+            "mean": 3.0054228880351657,
+            "std": 0.4362963414123844,
+            "n": 9,
+            "ddof": 1
+          },
+          "nll_no_const": {
+            "mean": 2.0864843548304934,
+            "std": 0.43629634141238444,
+            "n": 9,
+            "ddof": 1
+          },
+          "PCC": {
+            "mean": 0.19910533745063255,
+            "std": 0.017598805595596727,
+            "n": 9,
+            "ddof": 1
+          },
+          "Spearman": {
+            "mean": 0.16822224014600462,
+            "std": 0.010105401773625603,
+            "n": 9,
+            "ddof": 1
+          },
+          "MSE": {
+            "mean": 4.113879001608608,
+            "std": 0.8073328296610891,
+            "n": 9,
+            "ddof": 1
+          },
+          "MAE": {
+            "mean": 0.5827307978994034,
+            "std": 0.021424454868984078,
+            "n": 9,
+            "ddof": 1
+          },
+          "ENCE": {
+            "mean": 0.5258136798520034,
+            "std": 0.03253100504710043,
+            "n": 9,
+            "ddof": 1
+          }
+        },
+        "ensemble_2seeds_42_43": {
+          "per_fold": [
+            {
+              "fold": 0,
+              "seeds": [
+                42,
+                43
+              ],
+              "naive": {
+                "nll_with_const": 4.338105123506044,
+                "nll_no_const": 3.419166590301371,
+                "PCC": 0.2231454314831037,
+                "Spearman": 0.1820074846686884,
+                "MSE": 3.346396275278406,
+                "MAE": 0.5599748710874195,
+                "ENCE": 0.18798410827363868,
+                "n_cells": 202528,
+                "n_genes": 460,
+                "formulas": {
+                  "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+                  "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+                  "ENCE_bins": 15,
+                  "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+                }
+              },
+              "mix": {
+                "nll_with_const": 2.627687428001822,
+                "nll_no_const": 1.7087488947971494,
+                "PCC": 0.2231454314831037,
+                "Spearman": 0.1820074846686884,
+                "MSE": 3.346396275278406,
+                "MAE": 0.5599748710874195,
+                "ENCE": 0.4942710267996915,
+                "n_cells": 202528,
+                "n_genes": 460,
+                "formulas": {
+                  "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+                  "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+                  "ENCE_bins": 15,
+                  "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+                }
+              },
+              "formulas": {
+                "var_mix": "(1/S)*sum(sigma2) + Var_s(mu)  [ddof=1]",
+                "var_naive_S2": "0.25*(sigma1^2+sigma2^2)",
+                "var_naive_S3": "(1/S^2)*sum(sigma2) == mean(sigma2)/S"
+              }
+            },
+            {
+              "fold": 1,
+              "seeds": [
+                42,
+                43
+              ],
+              "naive": {
+                "nll_with_const": 5.77120880181687,
+                "nll_no_const": 4.852270268612198,
+                "PCC": 0.18373121288402572,
+                "Spearman": 0.15945575771310203,
+                "MSE": 5.145027897089024,
+                "MAE": 0.6087176906364813,
+                "ENCE": 0.2018063866207448,
+                "n_cells": 223781,
+                "n_genes": 460,
+                "formulas": {
+                  "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+                  "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+                  "ENCE_bins": 15,
+                  "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+                }
+              },
+              "mix": {
+                "nll_with_const": 3.3748694480160855,
+                "nll_no_const": 2.4559309148114132,
+                "PCC": 0.18373121288402572,
+                "Spearman": 0.15945575771310203,
+                "MSE": 5.145027897089024,
+                "MAE": 0.6087176906364813,
+                "ENCE": 0.5410400843476739,
+                "n_cells": 223781,
+                "n_genes": 460,
+                "formulas": {
+                  "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+                  "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+                  "ENCE_bins": 15,
+                  "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+                }
+              },
+              "formulas": {
+                "var_mix": "(1/S)*sum(sigma2) + Var_s(mu)  [ddof=1]",
+                "var_naive_S2": "0.25*(sigma1^2+sigma2^2)",
+                "var_naive_S3": "(1/S^2)*sum(sigma2) == mean(sigma2)/S"
+              }
+            },
+            {
+              "fold": 2,
+              "seeds": [
+                42,
+                43
+              ],
+              "naive": {
+                "nll_with_const": 4.20540655196312,
+                "nll_no_const": 3.286468018758447,
+                "PCC": 0.20176273882775012,
+                "Spearman": 0.1734819502030576,
+                "MSE": 3.8301520933533872,
+                "MAE": 0.5759248294406917,
+                "ENCE": 0.2293642891767669,
+                "n_cells": 144702,
+                "n_genes": 460,
+                "formulas": {
+                  "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+                  "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+                  "ENCE_bins": 15,
+                  "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+                }
+              },
+              "mix": {
+                "nll_with_const": 2.616129639167445,
+                "nll_no_const": 1.697191105962772,
+                "PCC": 0.20176273882775012,
+                "Spearman": 0.1734819502030576,
+                "MSE": 3.8301520933533872,
+                "MAE": 0.5759248294406917,
+                "ENCE": 0.5638491110841802,
+                "n_cells": 144702,
+                "n_genes": 460,
+                "formulas": {
+                  "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+                  "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+                  "ENCE_bins": 15,
+                  "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+                }
+              },
+              "formulas": {
+                "var_mix": "(1/S)*sum(sigma2) + Var_s(mu)  [ddof=1]",
+                "var_naive_S2": "0.25*(sigma1^2+sigma2^2)",
+                "var_naive_S3": "(1/S^2)*sum(sigma2) == mean(sigma2)/S"
+              }
+            }
+          ],
+          "naive_mean_sd": {
+            "nll_with_const": {
+              "mean": 4.771573492428678,
+              "std": 0.8682484042911357,
+              "n": 3,
+              "ddof": 1
+            },
+            "nll_no_const": {
+              "mean": 3.8526349592240052,
+              "std": 0.868248404291136,
+              "n": 3,
+              "ddof": 1
+            },
+            "PCC": {
+              "mean": 0.20287979439829318,
+              "std": 0.019730839232144616,
+              "n": 3,
+              "ddof": 1
+            },
+            "Spearman": {
+              "mean": 0.17164839752828268,
+              "std": 0.011387121397798966,
+              "n": 3,
+              "ddof": 1
+            },
+            "MSE": {
+              "mean": 4.107192088573606,
+              "std": 0.9307697335850514,
+              "n": 3,
+              "ddof": 1
+            },
+            "MAE": {
+              "mean": 0.5815391303881975,
+              "std": 0.024851677926147633,
+              "n": 3,
+              "ddof": 1
+            },
+            "ENCE": {
+              "mean": 0.20638492802371677,
+              "std": 0.02106661159104499,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "mix_mean_sd": {
+            "nll_with_const": {
+              "mean": 2.872895505061784,
+              "std": 0.43476059524122135,
+              "n": 3,
+              "ddof": 1
+            },
+            "nll_no_const": {
+              "mean": 1.9539569718571117,
+              "std": 0.4347605952412217,
+              "n": 3,
+              "ddof": 1
+            },
+            "PCC": {
+              "mean": 0.20287979439829318,
+              "std": 0.019730839232144616,
+              "n": 3,
+              "ddof": 1
+            },
+            "Spearman": {
+              "mean": 0.17164839752828268,
+              "std": 0.011387121397798966,
+              "n": 3,
+              "ddof": 1
+            },
+            "MSE": {
+              "mean": 4.107192088573606,
+              "std": 0.9307697335850514,
+              "n": 3,
+              "ddof": 1
+            },
+            "MAE": {
+              "mean": 0.5815391303881975,
+              "std": 0.024851677926147633,
+              "n": 3,
+              "ddof": 1
+            },
+            "ENCE": {
+              "mean": 0.5330534074105152,
+              "std": 0.03546995502603242,
+              "n": 3,
+              "ddof": 1
+            }
+          }
+        },
+        "ensemble_3seeds_42_43_44": {
+          "per_fold": [
+            {
+              "fold": 0,
+              "seeds": [
+                42,
+                43,
+                44
+              ],
+              "naive": {
+                "nll_with_const": 5.969948686791229,
+                "nll_no_const": 5.051010153586556,
+                "PCC": 0.22442025996468778,
+                "Spearman": 0.1829792179431432,
+                "MSE": 3.344323319040427,
+                "MAE": 0.5607652664121531,
+                "ENCE": 0.1423707628273752,
+                "n_cells": 202528,
+                "n_genes": 460,
+                "formulas": {
+                  "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+                  "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+                  "ENCE_bins": 15,
+                  "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+                }
+              },
+              "mix": {
+                "nll_with_const": 2.5611380511056665,
+                "nll_no_const": 1.6421995179009936,
+                "PCC": 0.22442025996468778,
+                "Spearman": 0.1829792179431432,
+                "MSE": 3.344323319040427,
+                "MAE": 0.5607652664121531,
+                "ENCE": 0.49558710256311406,
+                "n_cells": 202528,
+                "n_genes": 460,
+                "formulas": {
+                  "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+                  "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+                  "ENCE_bins": 15,
+                  "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+                }
+              },
+              "formulas": {
+                "var_mix": "(1/S)*sum(sigma2) + Var_s(mu)  [ddof=1]",
+                "var_naive_S2": "0.25*(sigma1^2+sigma2^2)",
+                "var_naive_S3": "(1/S^2)*sum(sigma2) == mean(sigma2)/S"
+              }
+            },
+            {
+              "fold": 1,
+              "seeds": [
+                42,
+                43,
+                44
+              ],
+              "naive": {
+                "nll_with_const": 7.975472733630606,
+                "nll_no_const": 7.056534200425933,
+                "PCC": 0.18426296311207926,
+                "Spearman": 0.16036108441306365,
+                "MSE": 5.1444591938085855,
+                "MAE": 0.6081853752302907,
+                "ENCE": 0.14047354121703,
+                "n_cells": 223781,
+                "n_genes": 460,
+                "formulas": {
+                  "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+                  "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+                  "ENCE_bins": 15,
+                  "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+                }
+              },
+              "mix": {
+                "nll_with_const": 3.2777909082609202,
+                "nll_no_const": 2.3588523750562476,
+                "PCC": 0.18426296311207926,
+                "Spearman": 0.16036108441306365,
+                "MSE": 5.1444591938085855,
+                "MAE": 0.6081853752302907,
+                "ENCE": 0.5462257753517868,
+                "n_cells": 223781,
+                "n_genes": 460,
+                "formulas": {
+                  "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+                  "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+                  "ENCE_bins": 15,
+                  "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+                }
+              },
+              "formulas": {
+                "var_mix": "(1/S)*sum(sigma2) + Var_s(mu)  [ddof=1]",
+                "var_naive_S2": "0.25*(sigma1^2+sigma2^2)",
+                "var_naive_S3": "(1/S^2)*sum(sigma2) == mean(sigma2)/S"
+              }
+            },
+            {
+              "fold": 2,
+              "seeds": [
+                42,
+                43,
+                44
+              ],
+              "naive": {
+                "nll_with_const": 5.796347534751434,
+                "nll_no_const": 4.877409001546761,
+                "PCC": 0.20083258605344503,
+                "Spearman": 0.17373153975873923,
+                "MSE": 3.8334055455475586,
+                "MAE": 0.5743690092351886,
+                "ENCE": 0.16300653113551206,
+                "n_cells": 144702,
+                "n_genes": 460,
+                "formulas": {
+                  "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+                  "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+                  "ENCE_bins": 15,
+                  "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+                }
+              },
+              "mix": {
+                "nll_with_const": 2.581198050746284,
+                "nll_no_const": 1.6622595175416113,
+                "PCC": 0.20083258605344503,
+                "Spearman": 0.17373153975873923,
+                "MSE": 3.8334055455475586,
+                "MAE": 0.5743690092351886,
+                "ENCE": 0.5704800706206512,
+                "n_cells": 144702,
+                "n_genes": 460,
+                "formulas": {
+                  "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+                  "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+                  "ENCE_bins": 15,
+                  "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+                }
+              },
+              "formulas": {
+                "var_mix": "(1/S)*sum(sigma2) + Var_s(mu)  [ddof=1]",
+                "var_naive_S2": "0.25*(sigma1^2+sigma2^2)",
+                "var_naive_S3": "(1/S^2)*sum(sigma2) == mean(sigma2)/S"
+              }
+            }
+          ],
+          "naive_mean_sd": {
+            "nll_with_const": {
+              "mean": 6.580589651724423,
+              "std": 1.211118676735874,
+              "n": 3,
+              "ddof": 1
+            },
+            "nll_no_const": {
+              "mean": 5.66165111851975,
+              "std": 1.211118676735874,
+              "n": 3,
+              "ddof": 1
+            },
+            "PCC": {
+              "mean": 0.20317193637673736,
+              "std": 0.020180598171968208,
+              "n": 3,
+              "ddof": 1
+            },
+            "Spearman": {
+              "mean": 0.17235728070498202,
+              "std": 0.011371518458686704,
+              "n": 3,
+              "ddof": 1
+            },
+            "MSE": {
+              "mean": 4.107396019465524,
+              "std": 0.9308197337589992,
+              "n": 3,
+              "ddof": 1
+            },
+            "MAE": {
+              "mean": 0.5811065502925441,
+              "std": 0.024417463519081316,
+              "n": 3,
+              "ddof": 1
+            },
+            "ENCE": {
+              "mean": 0.14861694505997242,
+              "std": 0.012497799927535774,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "mix_mean_sd": {
+            "nll_with_const": {
+              "mean": 2.806709003370957,
+              "std": 0.40809217308405055,
+              "n": 3,
+              "ddof": 1
+            },
+            "nll_no_const": {
+              "mean": 1.887770470166284,
+              "std": 0.4080921730840507,
+              "n": 3,
+              "ddof": 1
+            },
+            "PCC": {
+              "mean": 0.20317193637673736,
+              "std": 0.020180598171968208,
+              "n": 3,
+              "ddof": 1
+            },
+            "Spearman": {
+              "mean": 0.17235728070498202,
+              "std": 0.011371518458686704,
+              "n": 3,
+              "ddof": 1
+            },
+            "MSE": {
+              "mean": 4.107396019465524,
+              "std": 0.9308197337589992,
+              "n": 3,
+              "ddof": 1
+            },
+            "MAE": {
+              "mean": 0.5811065502925441,
+              "std": 0.024417463519081316,
+              "n": 3,
+              "ddof": 1
+            },
+            "ENCE": {
+              "mean": 0.5374309828451841,
+              "std": 0.038213223464430054,
+              "n": 3,
+              "ddof": 1
+            }
+          }
+        }
+      },
+      "midnight12k": {
+        "per_seed_fold": [
+          {
+            "model": "midnight12k",
+            "seed": 42,
+            "fold": 0,
+            "test_slide": "UC1",
+            "nll_with_const": 1.2744586352245866,
+            "nll_no_const": 0.3555201020199139,
+            "PCC": 0.21023722025850514,
+            "Spearman": 0.17044957727592713,
+            "MSE": 1.1740962614667076,
+            "MAE": 0.3481360280648323,
+            "ENCE": 0.5013248179037333,
+            "n_cells": 202528,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            }
+          },
+          {
+            "model": "midnight12k",
+            "seed": 43,
+            "fold": 0,
+            "test_slide": "UC1",
+            "nll_with_const": 1.273625900670414,
+            "nll_no_const": 0.3546873674657415,
+            "PCC": 0.21068286996684513,
+            "Spearman": 0.1705921379933478,
+            "MSE": 1.1739637659512123,
+            "MAE": 0.3484553172282912,
+            "ENCE": 0.5018628436038849,
+            "n_cells": 202528,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            }
+          },
+          {
+            "model": "midnight12k",
+            "seed": 44,
+            "fold": 0,
+            "test_slide": "UC1",
+            "nll_with_const": 1.27588996628003,
+            "nll_no_const": 0.3569514330753573,
+            "PCC": 0.21021005376166177,
+            "Spearman": 0.17029581329301308,
+            "MSE": 1.1739575815363728,
+            "MAE": 0.3484847211488154,
+            "ENCE": 0.5021393035280101,
+            "n_cells": 202528,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            }
+          },
+          {
+            "model": "midnight12k",
+            "seed": 42,
+            "fold": 1,
+            "test_slide": "UC6",
+            "nll_with_const": 1.668730522191486,
+            "nll_no_const": 0.7497919889868134,
+            "PCC": 0.19063202144765376,
+            "Spearman": 0.16046026001736363,
+            "MSE": 2.0835859776018326,
+            "MAE": 0.4082100889205435,
+            "ENCE": 0.5270794532272223,
+            "n_cells": 223781,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            }
+          },
+          {
+            "model": "midnight12k",
+            "seed": 43,
+            "fold": 1,
+            "test_slide": "UC6",
+            "nll_with_const": 1.6789735475475782,
+            "nll_no_const": 0.7600350143429054,
+            "PCC": 0.19109047958526112,
+            "Spearman": 0.1610681299814022,
+            "MSE": 2.0829578465243586,
+            "MAE": 0.40846769129248534,
+            "ENCE": 0.526535757601328,
+            "n_cells": 223781,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            }
+          },
+          {
+            "model": "midnight12k",
+            "seed": 44,
+            "fold": 1,
+            "test_slide": "UC6",
+            "nll_with_const": 1.6734820484869706,
+            "nll_no_const": 0.754543515282298,
+            "PCC": 0.19043164646870497,
+            "Spearman": 0.1604378509851884,
+            "MSE": 2.0848414220385014,
+            "MAE": 0.40942263718174127,
+            "ENCE": 0.5248474635926712,
+            "n_cells": 223781,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            }
+          },
+          {
+            "model": "midnight12k",
+            "seed": 42,
+            "fold": 2,
+            "test_slide": "UC7",
+            "nll_with_const": 1.4436380765801797,
+            "nll_no_const": 0.5246995433755073,
+            "PCC": 0.2099108699871146,
+            "Spearman": 0.17343109055322534,
+            "MSE": 1.53203731478873,
+            "MAE": 0.3828910235195764,
+            "ENCE": 0.5085538218158944,
+            "n_cells": 144702,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            }
+          },
+          {
+            "model": "midnight12k",
+            "seed": 43,
+            "fold": 2,
+            "test_slide": "UC7",
+            "nll_with_const": 1.442340420890975,
+            "nll_no_const": 0.5234018876863024,
+            "PCC": 0.21076922234982623,
+            "Spearman": 0.17402308681784723,
+            "MSE": 1.5312845677025617,
+            "MAE": 0.38268063480201864,
+            "ENCE": 0.5089392982425016,
+            "n_cells": 144702,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            }
+          },
+          {
+            "model": "midnight12k",
+            "seed": 44,
+            "fold": 2,
+            "test_slide": "UC7",
+            "nll_with_const": 1.4452429438531438,
+            "nll_no_const": 0.5263044106484711,
+            "PCC": 0.20950369831103752,
+            "Spearman": 0.17266932278349048,
+            "MSE": 1.5329150729157404,
+            "MAE": 0.3823904457619232,
+            "ENCE": 0.5075183568758133,
+            "n_cells": 144702,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            }
+          }
+        ],
+        "per_seed_mean_sd_over_folds": {
+          "42": {
+            "nll_with_const": {
+              "mean": 1.4622757446654173,
+              "std": 0.19779560717278713,
+              "n": 3,
+              "ddof": 1
+            },
+            "nll_no_const": {
+              "mean": 0.5433372114607449,
+              "std": 0.1977956071727871,
+              "n": 3,
+              "ddof": 1
+            },
+            "PCC": {
+              "mean": 0.2035933705644245,
+              "std": 0.011226043573762728,
+              "n": 3,
+              "ddof": 1
+            },
+            "Spearman": {
+              "mean": 0.16811364261550535,
+              "std": 0.006793603922133702,
+              "n": 3,
+              "ddof": 1
+            },
+            "MSE": {
+              "mean": 1.59657318461909,
+              "std": 0.45816650336963577,
+              "n": 3,
+              "ddof": 1
+            },
+            "MAE": {
+              "mean": 0.3797457135016507,
+              "std": 0.030160287270773318,
+              "n": 3,
+              "ddof": 1
+            },
+            "ENCE": {
+              "mean": 0.5123193643156166,
+              "std": 0.013283816955204841,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "43": {
+            "nll_with_const": {
+              "mean": 1.4649799563696557,
+              "std": 0.20361996496471407,
+              "n": 3,
+              "ddof": 1
+            },
+            "nll_no_const": {
+              "mean": 0.5460414231649832,
+              "std": 0.20361996496471396,
+              "n": 3,
+              "ddof": 1
+            },
+            "PCC": {
+              "mean": 0.20418085730064417,
+              "std": 0.011336681866051425,
+              "n": 3,
+              "ddof": 1
+            },
+            "Spearman": {
+              "mean": 0.16856111826419906,
+              "std": 0.006712041977943959,
+              "n": 3,
+              "ddof": 1
+            },
+            "MSE": {
+              "mean": 1.5960687267260443,
+              "std": 0.4579468310563354,
+              "n": 3,
+              "ddof": 1
+            },
+            "MAE": {
+              "mean": 0.3798678811075984,
+              "std": 0.03010489906500761,
+              "n": 3,
+              "ddof": 1
+            },
+            "ENCE": {
+              "mean": 0.5124459664825715,
+              "std": 0.012704751587132346,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "44": {
+            "nll_with_const": {
+              "mean": 1.4648716528733814,
+              "std": 0.1995215041587335,
+              "n": 3,
+              "ddof": 1
+            },
+            "nll_no_const": {
+              "mean": 0.5459331196687088,
+              "std": 0.19952150415873357,
+              "n": 3,
+              "ddof": 1
+            },
+            "PCC": {
+              "mean": 0.20338179951380142,
+              "std": 0.011220721118725937,
+              "n": 3,
+              "ddof": 1
+            },
+            "Spearman": {
+              "mean": 0.16780099568723064,
+              "std": 0.006486163099456895,
+              "n": 3,
+              "ddof": 1
+            },
+            "MSE": {
+              "mean": 1.5972380254968714,
+              "std": 0.45883594496676333,
+              "n": 3,
+              "ddof": 1
+            },
+            "MAE": {
+              "mean": 0.3800992680308266,
+              "std": 0.030533498393659143,
+              "n": 3,
+              "ddof": 1
+            },
+            "ENCE": {
+              "mean": 0.5115017079988314,
+              "std": 0.01186656850178289,
+              "n": 3,
+              "ddof": 1
+            }
+          }
+        },
+        "all_9_seed_folds_mean_sd": {
+          "nll_with_const": {
+            "mean": 1.4640424513028183,
+            "std": 0.1734935550574234,
+            "n": 9,
+            "ddof": 1
+          },
+          "nll_no_const": {
+            "mean": 0.5451039180981456,
+            "std": 0.1734935550574234,
+            "n": 9,
+            "ddof": 1
+          },
+          "PCC": {
+            "mean": 0.20371867579295666,
+            "std": 0.009759139186385829,
+            "n": 9,
+            "ddof": 1
+          },
+          "Spearman": {
+            "mean": 0.1681585855223117,
+            "std": 0.00578171164021183,
+            "n": 9,
+            "ddof": 1
+          },
+          "MSE": {
+            "mean": 1.5966266456140017,
+            "std": 0.3969141283556898,
+            "n": 9,
+            "ddof": 1
+          },
+          "MAE": {
+            "mean": 0.3799042875466919,
+            "std": 0.02621230213537193,
+            "n": 9,
+            "ddof": 1
+          },
+          "ENCE": {
+            "mean": 0.5120890129323399,
+            "std": 0.010948448072903084,
+            "n": 9,
+            "ddof": 1
+          }
+        },
+        "ensemble_2seeds_42_43": {
+          "per_fold": [
+            {
+              "fold": 0,
+              "seeds": [
+                42,
+                43
+              ],
+              "naive": {
+                "nll_with_const": 1.6867838151908092,
+                "nll_no_const": 0.7678452819861366,
+                "PCC": 0.21168135605817637,
+                "Spearman": 0.1720471502990301,
+                "MSE": 1.1734036952754712,
+                "MAE": 0.3473395813125147,
+                "ENCE": 0.2536805353003653,
+                "n_cells": 202528,
+                "n_genes": 460,
+                "formulas": {
+                  "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+                  "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+                  "ENCE_bins": 15,
+                  "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+                }
+              },
+              "mix": {
+                "nll_with_const": 1.2705568405326593,
+                "nll_no_const": 0.3516183073279867,
+                "PCC": 0.21168135605817637,
+                "Spearman": 0.1720471502990301,
+                "MSE": 1.1734036952754712,
+                "MAE": 0.3473395813125147,
+                "ENCE": 0.5033512503123331,
+                "n_cells": 202528,
+                "n_genes": 460,
+                "formulas": {
+                  "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+                  "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+                  "ENCE_bins": 15,
+                  "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+                }
+              },
+              "formulas": {
+                "var_mix": "(1/S)*sum(sigma2) + Var_s(mu)  [ddof=1]",
+                "var_naive_S2": "0.25*(sigma1^2+sigma2^2)",
+                "var_naive_S3": "(1/S^2)*sum(sigma2) == mean(sigma2)/S"
+              }
+            },
+            {
+              "fold": 1,
+              "seeds": [
+                42,
+                43
+              ],
+              "naive": {
+                "nll_with_const": 2.352562755555498,
+                "nll_no_const": 1.4336242223508255,
+                "PCC": 0.19185335895036468,
+                "Spearman": 0.1619761535728433,
+                "MSE": 2.082432902007715,
+                "MAE": 0.40702307573812996,
+                "ENCE": 0.25429318745243445,
+                "n_cells": 223781,
+                "n_genes": 460,
+                "formulas": {
+                  "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+                  "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+                  "ENCE_bins": 15,
+                  "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+                }
+              },
+              "mix": {
+                "nll_with_const": 1.6666466708177707,
+                "nll_no_const": 0.7477081376130981,
+                "PCC": 0.19185335895036468,
+                "Spearman": 0.1619761535728433,
+                "MSE": 2.082432902007715,
+                "MAE": 0.40702307573812996,
+                "ENCE": 0.5291794887760746,
+                "n_cells": 223781,
+                "n_genes": 460,
+                "formulas": {
+                  "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+                  "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+                  "ENCE_bins": 15,
+                  "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+                }
+              },
+              "formulas": {
+                "var_mix": "(1/S)*sum(sigma2) + Var_s(mu)  [ddof=1]",
+                "var_naive_S2": "0.25*(sigma1^2+sigma2^2)",
+                "var_naive_S3": "(1/S^2)*sum(sigma2) == mean(sigma2)/S"
+              }
+            },
+            {
+              "fold": 2,
+              "seeds": [
+                42,
+                43
+              ],
+              "naive": {
+                "nll_with_const": 1.9542960060755286,
+                "nll_no_const": 1.0353574728708559,
+                "PCC": 0.21141324027102318,
+                "Spearman": 0.17514145969188596,
+                "MSE": 1.5308466444476163,
+                "MAE": 0.38151007150733807,
+                "ENCE": 0.24896190682842403,
+                "n_cells": 144702,
+                "n_genes": 460,
+                "formulas": {
+                  "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+                  "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+                  "ENCE_bins": 15,
+                  "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+                }
+              },
+              "mix": {
+                "nll_with_const": 1.4389421222314913,
+                "nll_no_const": 0.5200035890268188,
+                "PCC": 0.21141324027102318,
+                "Spearman": 0.17514145969188596,
+                "MSE": 1.5308466444476163,
+                "MAE": 0.38151007150733807,
+                "ENCE": 0.5110722050364096,
+                "n_cells": 144702,
+                "n_genes": 460,
+                "formulas": {
+                  "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+                  "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+                  "ENCE_bins": 15,
+                  "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+                }
+              },
+              "formulas": {
+                "var_mix": "(1/S)*sum(sigma2) + Var_s(mu)  [ddof=1]",
+                "var_naive_S2": "0.25*(sigma1^2+sigma2^2)",
+                "var_naive_S3": "(1/S^2)*sum(sigma2) == mean(sigma2)/S"
+              }
+            }
+          ],
+          "naive_mean_sd": {
+            "nll_with_const": {
+              "mean": 1.997880858940612,
+              "std": 0.33502257969834687,
+              "n": 3,
+              "ddof": 1
+            },
+            "nll_no_const": {
+              "mean": 1.0789423257359392,
+              "std": 0.335022579698347,
+              "n": 3,
+              "ddof": 1
+            },
+            "PCC": {
+              "mean": 0.20498265175985475,
+              "std": 0.011371091362610091,
+              "n": 3,
+              "ddof": 1
+            },
+            "Spearman": {
+              "mean": 0.16972158785458646,
+              "std": 0.006883858061747094,
+              "n": 3,
+              "ddof": 1
+            },
+            "MSE": {
+              "mean": 1.5955610805769342,
+              "std": 0.4579568684447421,
+              "n": 3,
+              "ddof": 1
+            },
+            "MAE": {
+              "mean": 0.37862424285266094,
+              "std": 0.029946216488585482,
+              "n": 3,
+              "ddof": 1
+            },
+            "ENCE": {
+              "mean": 0.2523118765270746,
+              "std": 0.002917286136337402,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "mix_mean_sd": {
+            "nll_with_const": {
+              "mean": 1.4587152111939738,
+              "std": 0.19878385170622082,
+              "n": 3,
+              "ddof": 1
+            },
+            "nll_no_const": {
+              "mean": 0.5397766779893013,
+              "std": 0.19878385170622073,
+              "n": 3,
+              "ddof": 1
+            },
+            "PCC": {
+              "mean": 0.20498265175985475,
+              "std": 0.011371091362610091,
+              "n": 3,
+              "ddof": 1
+            },
+            "Spearman": {
+              "mean": 0.16972158785458646,
+              "std": 0.006883858061747094,
+              "n": 3,
+              "ddof": 1
+            },
+            "MSE": {
+              "mean": 1.5955610805769342,
+              "std": 0.4579568684447421,
+              "n": 3,
+              "ddof": 1
+            },
+            "MAE": {
+              "mean": 0.37862424285266094,
+              "std": 0.029946216488585482,
+              "n": 3,
+              "ddof": 1
+            },
+            "ENCE": {
+              "mean": 0.5145343147082725,
+              "std": 0.013257606423105885,
+              "n": 3,
+              "ddof": 1
+            }
+          }
+        },
+        "ensemble_3seeds_42_43_44": {
+          "per_fold": [
+            {
+              "fold": 0,
+              "seeds": [
+                42,
+                43,
+                44
+              ],
+              "naive": {
+                "nll_with_const": 2.245528608460221,
+                "nll_no_const": 1.3265900752555484,
+                "PCC": 0.21199274746135335,
+                "Spearman": 0.17250770495935797,
+                "MSE": 1.1731746607407463,
+                "MAE": 0.34707502432290777,
+                "ENCE": 0.14381801595946117,
+                "n_cells": 202528,
+                "n_genes": 460,
+                "formulas": {
+                  "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+                  "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+                  "ENCE_bins": 15,
+                  "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+                }
+              },
+              "mix": {
+                "nll_with_const": 1.2707426974115827,
+                "nll_no_const": 0.35180416420691013,
+                "PCC": 0.21199274746135335,
+                "Spearman": 0.17250770495935797,
+                "MSE": 1.1731746607407463,
+                "MAE": 0.34707502432290777,
+                "ENCE": 0.5038956173017607,
+                "n_cells": 202528,
+                "n_genes": 460,
+                "formulas": {
+                  "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+                  "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+                  "ENCE_bins": 15,
+                  "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+                }
+              },
+              "formulas": {
+                "var_mix": "(1/S)*sum(sigma2) + Var_s(mu)  [ddof=1]",
+                "var_naive_S2": "0.25*(sigma1^2+sigma2^2)",
+                "var_naive_S3": "(1/S^2)*sum(sigma2) == mean(sigma2)/S"
+              }
+            },
+            {
+              "fold": 1,
+              "seeds": [
+                42,
+                43,
+                44
+              ],
+              "naive": {
+                "nll_with_const": 3.1748998227405796,
+                "nll_no_const": 2.255961289535907,
+                "PCC": 0.19208339293963153,
+                "Spearman": 0.16233594196787765,
+                "MSE": 2.0826551594505323,
+                "MAE": 0.406920238550869,
+                "ENCE": 0.13289071006682646,
+                "n_cells": 223781,
+                "n_genes": 460,
+                "formulas": {
+                  "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+                  "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+                  "ENCE_bins": 15,
+                  "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+                }
+              },
+              "mix": {
+                "nll_with_const": 1.6656132001206159,
+                "nll_no_const": 0.7466746669159432,
+                "PCC": 0.19208339293963153,
+                "Spearman": 0.16233594196787765,
+                "MSE": 2.0826551594505323,
+                "MAE": 0.406920238550869,
+                "ENCE": 0.5290480437479371,
+                "n_cells": 223781,
+                "n_genes": 460,
+                "formulas": {
+                  "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+                  "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+                  "ENCE_bins": 15,
+                  "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+                }
+              },
+              "formulas": {
+                "var_mix": "(1/S)*sum(sigma2) + Var_s(mu)  [ddof=1]",
+                "var_naive_S2": "0.25*(sigma1^2+sigma2^2)",
+                "var_naive_S3": "(1/S^2)*sum(sigma2) == mean(sigma2)/S"
+              }
+            },
+            {
+              "fold": 2,
+              "seeds": [
+                42,
+                43,
+                44
+              ],
+              "naive": {
+                "nll_with_const": 2.612763579131233,
+                "nll_no_const": 1.6938250459265602,
+                "PCC": 0.21149863072676692,
+                "Spearman": 0.17526029451956723,
+                "MSE": 1.5309839335150202,
+                "MAE": 0.38094699092088685,
+                "ENCE": 0.13353806519581396,
+                "n_cells": 144702,
+                "n_genes": 460,
+                "formulas": {
+                  "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+                  "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+                  "ENCE_bins": 15,
+                  "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+                }
+              },
+              "mix": {
+                "nll_with_const": 1.4390477352137605,
+                "nll_no_const": 0.5201092020090877,
+                "PCC": 0.21149863072676692,
+                "Spearman": 0.17526029451956723,
+                "MSE": 1.5309839335150202,
+                "MAE": 0.38094699092088685,
+                "ENCE": 0.5111407759833677,
+                "n_cells": 144702,
+                "n_genes": 460,
+                "formulas": {
+                  "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+                  "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+                  "ENCE_bins": 15,
+                  "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+                }
+              },
+              "formulas": {
+                "var_mix": "(1/S)*sum(sigma2) + Var_s(mu)  [ddof=1]",
+                "var_naive_S2": "0.25*(sigma1^2+sigma2^2)",
+                "var_naive_S3": "(1/S^2)*sum(sigma2) == mean(sigma2)/S"
+              }
+            }
+          ],
+          "naive_mean_sd": {
+            "nll_with_const": {
+              "mean": 2.677730670110678,
+              "std": 0.46807932625355886,
+              "n": 3,
+              "ddof": 1
+            },
+            "nll_no_const": {
+              "mean": 1.758792136906005,
+              "std": 0.46807932625355886,
+              "n": 3,
+              "ddof": 1
+            },
+            "PCC": {
+              "mean": 0.20519159037591728,
+              "std": 0.011354720069571752,
+              "n": 3,
+              "ddof": 1
+            },
+            "Spearman": {
+              "mean": 0.17003464714893426,
+              "std": 0.006807843522024022,
+              "n": 3,
+              "ddof": 1
+            },
+            "MSE": {
+              "mean": 1.5956045845687663,
+              "std": 0.4581708914698835,
+              "n": 3,
+              "ddof": 1
+            },
+            "MAE": {
+              "mean": 0.3783140845982212,
+              "std": 0.030009357928412816,
+              "n": 3,
+              "ddof": 1
+            },
+            "ENCE": {
+              "mean": 0.1367489304073672,
+              "std": 0.006130558300258993,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "mix_mean_sd": {
+            "nll_with_const": {
+              "mean": 1.4584678775819864,
+              "std": 0.19815028368544604,
+              "n": 3,
+              "ddof": 1
+            },
+            "nll_no_const": {
+              "mean": 0.5395293443773137,
+              "std": 0.19815028368544604,
+              "n": 3,
+              "ddof": 1
+            },
+            "PCC": {
+              "mean": 0.20519159037591728,
+              "std": 0.011354720069571752,
+              "n": 3,
+              "ddof": 1
+            },
+            "Spearman": {
+              "mean": 0.17003464714893426,
+              "std": 0.006807843522024022,
+              "n": 3,
+              "ddof": 1
+            },
+            "MSE": {
+              "mean": 1.5956045845687663,
+              "std": 0.4581708914698835,
+              "n": 3,
+              "ddof": 1
+            },
+            "MAE": {
+              "mean": 0.3783140845982212,
+              "std": 0.030009357928412816,
+              "n": 3,
+              "ddof": 1
+            },
+            "ENCE": {
+              "mean": 0.5146948123443552,
+              "std": 0.012947375018666704,
+              "n": 3,
+              "ddof": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "block_b": {
+    "description": "Fuse 50/50 CNN(convnext)+FM(midnight) mix variance + split conformal",
+    "pairing": "(fold, seed) paired; CNN=convnext_tiny, FM=midnight12k",
+    "seed42": {
+      "per_fold": [
+        {
+          "fold": 0,
+          "test_slide": "UC1",
+          "naive": {
+            "nll_with_const": 3.5179430361118262,
+            "nll_no_const": 2.5990045029071536,
+            "PCC": 0.22631219384025114,
+            "Spearman": 0.18267558751041313,
+            "MSE": 3.343064637867416,
+            "MAE": 0.5358449660278036,
+            "ENCE": 0.16565688416140378,
+            "n_cells": 202528,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            },
+            "gauss_cov_50": 0.8783973187604334,
+            "gauss_width_50": 0.9350473021408965,
+            "gauss_cov_80": 0.9252014214244987,
+            "gauss_width_80": 1.7766190488186513,
+            "gauss_cov_90": 0.9316427529934669,
+            "gauss_width_90": 2.28026585896696,
+            "gauss_cov_95": 0.9350926678093249,
+            "gauss_width_95": 2.717104347089535
+          },
+          "mix": {
+            "nll_with_const": 2.223918036753297,
+            "nll_no_const": 1.3049795035486242,
+            "PCC": 0.22631219384025114,
+            "Spearman": 0.18267558751041313,
+            "MSE": 3.343064637867416,
+            "MAE": 0.5358449660278036,
+            "ENCE": 0.4488102743257275,
+            "n_cells": 202528,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            },
+            "gauss_cov_50": 0.9125859247803417,
+            "gauss_width_50": 1.3282797165636673,
+            "gauss_cov_80": 0.9340553233219068,
+            "gauss_width_80": 2.5237729056094964,
+            "gauss_cov_90": 0.9387160208014179,
+            "gauss_width_90": 3.239227450743498,
+            "gauss_cov_95": 0.942579780702357,
+            "gauss_width_95": 3.859777557523146
+          },
+          "delta_nll_with_const_naive_minus_mix": 1.294024999358529,
+          "conformal_on_mix": {
+            "n_cal": 66562920,
+            "test_slide": "UC1",
+            "alpha_0.1": {
+              "q": 0.5183800646398171,
+              "empirical_coverage_global": 0.8897242871839084,
+              "mean_width": 1.02085128103434,
+              "coverage_by_patient": {
+                "UC1": 0.8897242871839084
+              },
+              "coverage_per_gene": {
+                "median": 0.9505401722231,
+                "IQR": 0.12183377113288052,
+                "q25": 0.8633472902512245,
+                "q75": 0.985181061384105,
+                "frac_genes_within_pm5pct_of_nominal": 0.2608695652173913,
+                "nominal": 0.9,
+                "n_genes": 460
+              }
+            },
+            "alpha_0.2": {
+              "q": 0.29342813656212713,
+              "empirical_coverage_global": 0.7884166204393853,
+              "mean_width": 0.5778510971657425,
+              "coverage_by_patient": {
+                "UC1": 0.7884166204393853
+              },
+              "coverage_per_gene": {
+                "median": 0.8839271606888924,
+                "IQR": 0.2609886040448728,
+                "q25": 0.6971949557592036,
+                "q75": 0.9581835598040764,
+                "frac_genes_within_pm5pct_of_nominal": 0.1282608695652174,
+                "nominal": 0.8,
+                "n_genes": 460
+              }
+            }
+          }
+        },
+        {
+          "fold": 1,
+          "test_slide": "UC6",
+          "naive": {
+            "nll_with_const": 4.2068242063976315,
+            "nll_no_const": 3.2878856731929584,
+            "PCC": 0.19575243865357428,
+            "Spearman": 0.16668674145896228,
+            "MSE": 5.110079856380072,
+            "MAE": 0.5824617993949333,
+            "ENCE": 0.17280492869004324,
+            "n_cells": 223781,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            },
+            "gauss_cov_50": 0.8522900300623882,
+            "gauss_width_50": 1.0188393408591978,
+            "gauss_cov_80": 0.9305385525405953,
+            "gauss_width_80": 1.9358265368092993,
+            "gauss_cov_90": 0.9414280324144549,
+            "gauss_width_90": 2.484606457250179,
+            "gauss_cov_95": 0.945993375122378,
+            "gauss_width_95": 2.960591186880112
+          },
+          "mix": {
+            "nll_with_const": 2.6000648754231523,
+            "nll_no_const": 1.681126342218479,
+            "PCC": 0.19575243865357428,
+            "Spearman": 0.16668674145896228,
+            "MSE": 5.110079856380072,
+            "MAE": 0.5824617993949333,
+            "ENCE": 0.49220558663559555,
+            "n_cells": 223781,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            },
+            "gauss_cov_50": 0.9069237334715637,
+            "gauss_width_50": 1.4497042630276171,
+            "gauss_cov_80": 0.944937053170967,
+            "gauss_width_80": 2.7544833325024367,
+            "gauss_cov_90": 0.9497525142496653,
+            "gauss_width_90": 3.5353410774106666,
+            "gauss_cov_95": 0.952832651021583,
+            "gauss_width_95": 4.212618705008602
+          },
+          "delta_nll_with_const_naive_minus_mix": 1.6067593309744792,
+          "conformal_on_mix": {
+            "n_cal": 66562920,
+            "test_slide": "UC6",
+            "alpha_0.1": {
+              "q": 0.6526655252979336,
+              "empirical_coverage_global": 0.9029536641316442,
+              "mean_width": 1.4027966983272522,
+              "coverage_by_patient": {
+                "UC6": 0.9029536641316442
+              },
+              "coverage_per_gene": {
+                "median": 0.9558362863692629,
+                "IQR": 0.10595180109124547,
+                "q25": 0.881099154977411,
+                "q75": 0.9870509560686564,
+                "frac_genes_within_pm5pct_of_nominal": 0.2673913043478261,
+                "nominal": 0.9,
+                "n_genes": 460
+              }
+            },
+            "alpha_0.2": {
+              "q": 0.3667867025663154,
+              "empirical_coverage_global": 0.7970132581096853,
+              "mean_width": 0.788347408292313,
+              "coverage_by_patient": {
+                "UC6": 0.7970132581096853
+              },
+              "coverage_per_gene": {
+                "median": 0.8698772460575295,
+                "IQR": 0.2478014219259007,
+                "q25": 0.7190534495779356,
+                "q75": 0.9668548715038363,
+                "frac_genes_within_pm5pct_of_nominal": 0.13260869565217392,
+                "nominal": 0.8,
+                "n_genes": 460
+              }
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "test_slide": "UC7",
+          "naive": {
+            "nll_with_const": 3.6523297120617184,
+            "nll_no_const": 2.7333911788570453,
+            "PCC": 0.21390502342097614,
+            "Spearman": 0.1801922145367938,
+            "MSE": 3.8016892487257063,
+            "MAE": 0.551592766095376,
+            "ENCE": 0.1896832417182742,
+            "n_cells": 144702,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            },
+            "gauss_cov_50": 0.8536829664323621,
+            "gauss_width_50": 0.9981221235469946,
+            "gauss_cov_80": 0.9265963993166165,
+            "gauss_width_80": 1.896463177510681,
+            "gauss_cov_90": 0.9369363904107573,
+            "gauss_width_90": 2.434084132634458,
+            "gauss_cov_95": 0.9413652826528643,
+            "gauss_width_95": 2.900390124228306
+          },
+          "mix": {
+            "nll_with_const": 2.3260714728876466,
+            "nll_no_const": 1.4071329396829737,
+            "PCC": 0.21390502342097614,
+            "Spearman": 0.1801922145367938,
+            "MSE": 3.8016892487257063,
+            "MAE": 0.551592766095376,
+            "ENCE": 0.5002231806270752,
+            "n_cells": 144702,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            },
+            "gauss_cov_50": 0.9044788900486938,
+            "gauss_width_50": 1.4188781435708542,
+            "gauss_cov_80": 0.9401981613787376,
+            "gauss_width_80": 2.695912743717623,
+            "gauss_cov_90": 0.9452273127440923,
+            "gauss_width_90": 3.4601665406778688,
+            "gauss_cov_95": 0.948762223772635,
+            "gauss_width_95": 4.1230427199348
+          },
+          "delta_nll_with_const_naive_minus_mix": 1.3262582391740718,
+          "conformal_on_mix": {
+            "n_cal": 102939260,
+            "test_slide": "UC7",
+            "alpha_0.1": {
+              "q": 0.6323829738217367,
+              "empirical_coverage_global": 0.8971894862785467,
+              "mean_width": 1.3303009866673317,
+              "coverage_by_patient": {
+                "UC7": 0.8971894862785467
+              },
+              "coverage_per_gene": {
+                "median": 0.9518942378128844,
+                "IQR": 0.11167433760417977,
+                "q25": 0.8750604691020165,
+                "q75": 0.9867348067061963,
+                "frac_genes_within_pm5pct_of_nominal": 0.29130434782608694,
+                "nominal": 0.9,
+                "n_genes": 460
+              }
+            },
+            "alpha_0.2": {
+              "q": 0.37012878718389286,
+              "empirical_coverage_global": 0.8025822334717287,
+              "mean_width": 0.7786147179280541,
+              "coverage_by_patient": {
+                "UC7": 0.8025822334717287
+              },
+              "coverage_per_gene": {
+                "median": 0.8832220701856228,
+                "IQR": 0.2451780210363368,
+                "q25": 0.7245286865419966,
+                "q75": 0.9697067075783334,
+                "frac_genes_within_pm5pct_of_nominal": 0.14130434782608695,
+                "nominal": 0.8,
+                "n_genes": 460
+              }
+            }
+          }
+        }
+      ],
+      "naive_mean_sd": {
+        "nll_with_const": {
+          "mean": 3.7923656515237254,
+          "std": 0.365166900128339,
+          "n": 3,
+          "ddof": 1
+        },
+        "nll_no_const": {
+          "mean": 2.8734271183190523,
+          "std": 0.3651669001283389,
+          "n": 3,
+          "ddof": 1
+        },
+        "PCC": {
+          "mean": 0.21198988530493387,
+          "std": 0.015369628322443075,
+          "n": 3,
+          "ddof": 1
+        },
+        "Spearman": {
+          "mean": 0.1765181811687231,
+          "std": 0.008604341369711086,
+          "n": 3,
+          "ddof": 1
+        },
+        "MSE": {
+          "mean": 4.084944580991064,
+          "std": 0.9169301407721315,
+          "n": 3,
+          "ddof": 1
+        },
+        "MAE": {
+          "mean": 0.5566331771727042,
+          "std": 0.023713637345755774,
+          "n": 3,
+          "ddof": 1
+        },
+        "ENCE": {
+          "mean": 0.17604835152324042,
+          "std": 0.012337192067842038,
+          "n": 3,
+          "ddof": 1
+        }
+      },
+      "mix_mean_sd": {
+        "nll_with_const": {
+          "mean": 2.3833514616880316,
+          "std": 0.19450542125622292,
+          "n": 3,
+          "ddof": 1
+        },
+        "nll_no_const": {
+          "mean": 1.464412928483359,
+          "std": 0.19450542125622267,
+          "n": 3,
+          "ddof": 1
+        },
+        "PCC": {
+          "mean": 0.21198988530493387,
+          "std": 0.015369628322443075,
+          "n": 3,
+          "ddof": 1
+        },
+        "Spearman": {
+          "mean": 0.1765181811687231,
+          "std": 0.008604341369711086,
+          "n": 3,
+          "ddof": 1
+        },
+        "MSE": {
+          "mean": 4.084944580991064,
+          "std": 0.9169301407721315,
+          "n": 3,
+          "ddof": 1
+        },
+        "MAE": {
+          "mean": 0.5566331771727042,
+          "std": 0.023713637345755774,
+          "n": 3,
+          "ddof": 1
+        },
+        "ENCE": {
+          "mean": 0.4804130138627994,
+          "std": 0.027660808249923896,
+          "n": 3,
+          "ddof": 1
+        }
+      },
+      "conformal_summary": {
+        "alpha_0.1": {
+          "coverage_global": {
+            "mean": 0.8966224791980331,
+            "std": 0.0066328897456791455,
+            "n": 3,
+            "ddof": 1
+          },
+          "mean_width": {
+            "mean": 1.2513163220096413,
+            "std": 0.2028534160079146,
+            "n": 3,
+            "ddof": 1
+          },
+          "coverage_by_patient": {
+            "UC1": {
+              "mean": 0.8897242871839084,
+              "std": 0.0,
+              "n": 1,
+              "ddof": 1
+            },
+            "UC6": {
+              "mean": 0.9029536641316442,
+              "std": 0.0,
+              "n": 1,
+              "ddof": 1
+            },
+            "UC7": {
+              "mean": 0.8971894862785467,
+              "std": 0.0,
+              "n": 1,
+              "ddof": 1
+            }
+          },
+          "coverage_per_gene_dist": {
+            "median": {
+              "mean": 0.9527568988017491,
+              "std": 0.0027514258573652804,
+              "n": 3,
+              "ddof": 1
+            },
+            "IQR": {
+              "mean": 0.11315330327610192,
+              "std": 0.008043615337327576,
+              "n": 3,
+              "ddof": 1
+            },
+            "frac_genes_within_pm5pct_of_nominal": {
+              "mean": 0.2731884057971014,
+              "std": 0.01602416259963476,
+              "n": 3,
+              "ddof": 1
+            }
+          }
+        },
+        "alpha_0.2": {
+          "coverage_global": {
+            "mean": 0.7960040373402665,
+            "std": 0.007136528782720226,
+            "n": 3,
+            "ddof": 1
+          },
+          "mean_width": {
+            "mean": 0.7149377411287032,
+            "std": 0.1188202098979896,
+            "n": 3,
+            "ddof": 1
+          },
+          "coverage_by_patient": {
+            "UC1": {
+              "mean": 0.7884166204393853,
+              "std": 0.0,
+              "n": 1,
+              "ddof": 1
+            },
+            "UC6": {
+              "mean": 0.7970132581096853,
+              "std": 0.0,
+              "n": 1,
+              "ddof": 1
+            },
+            "UC7": {
+              "mean": 0.8025822334717287,
+              "std": 0.0,
+              "n": 1,
+              "ddof": 1
+            }
+          },
+          "coverage_per_gene_dist": {
+            "median": {
+              "mean": 0.8790088256440148,
+              "std": 0.00791603420044964,
+              "n": 3,
+              "ddof": 1
+            },
+            "IQR": {
+              "mean": 0.25132268233570343,
+              "std": 0.008473080308995353,
+              "n": 3,
+              "ddof": 1
+            },
+            "frac_genes_within_pm5pct_of_nominal": {
+              "mean": 0.13405797101449277,
+              "std": 0.006641414050660627,
+              "n": 3,
+              "ddof": 1
+            }
+          }
+        }
+      }
+    },
+    "over_3_seeds": {
+      "per_fold_seed": [
+        {
+          "fold": 0,
+          "seed": 42,
+          "test_slide": "UC1",
+          "naive": {
+            "nll_with_const": 3.5179430361118262,
+            "nll_no_const": 2.5990045029071536,
+            "PCC": 0.22631219384025114,
+            "Spearman": 0.18267558751041313,
+            "MSE": 3.343064637867416,
+            "MAE": 0.5358449660278036,
+            "ENCE": 0.16565688416140378,
+            "n_cells": 202528,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            },
+            "cov_50": 0.8783973187604334,
+            "width_50": 0.9350473021408965,
+            "cov_80": 0.9252014214244987,
+            "width_80": 1.7766190488186513,
+            "cov_90": 0.9316427529934669,
+            "width_90": 2.28026585896696,
+            "cov_95": 0.9350926678093249,
+            "width_95": 2.717104347089535
+          },
+          "mix": {
+            "nll_with_const": 2.223918036753297,
+            "nll_no_const": 1.3049795035486242,
+            "PCC": 0.22631219384025114,
+            "Spearman": 0.18267558751041313,
+            "MSE": 3.343064637867416,
+            "MAE": 0.5358449660278036,
+            "ENCE": 0.4488102743257275,
+            "n_cells": 202528,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            },
+            "cov_50": 0.9125859247803417,
+            "width_50": 1.3282797165636673,
+            "cov_80": 0.9340553233219068,
+            "width_80": 2.5237729056094964,
+            "cov_90": 0.9387160208014179,
+            "width_90": 3.239227450743498,
+            "cov_95": 0.942579780702357,
+            "width_95": 3.859777557523146
+          },
+          "conformal_on_mix": {
+            "n_cal": 66562920,
+            "test_slide": "UC1",
+            "alpha_0.1": {
+              "q": 0.5183800646398171,
+              "empirical_coverage_global": 0.8897242871839084,
+              "mean_width": 1.02085128103434,
+              "coverage_by_patient": {
+                "UC1": 0.8897242871839084
+              },
+              "coverage_per_gene": {
+                "median": 0.9505401722231,
+                "IQR": 0.12183377113288052,
+                "q25": 0.8633472902512245,
+                "q75": 0.985181061384105,
+                "frac_genes_within_pm5pct_of_nominal": 0.2608695652173913,
+                "nominal": 0.9,
+                "n_genes": 460
+              }
+            },
+            "alpha_0.2": {
+              "q": 0.29342813656212713,
+              "empirical_coverage_global": 0.7884166204393853,
+              "mean_width": 0.5778510971657425,
+              "coverage_by_patient": {
+                "UC1": 0.7884166204393853
+              },
+              "coverage_per_gene": {
+                "median": 0.8839271606888924,
+                "IQR": 0.2609886040448728,
+                "q25": 0.6971949557592036,
+                "q75": 0.9581835598040764,
+                "frac_genes_within_pm5pct_of_nominal": 0.1282608695652174,
+                "nominal": 0.8,
+                "n_genes": 460
+              }
+            }
+          }
+        },
+        {
+          "fold": 0,
+          "seed": 43,
+          "test_slide": "UC1",
+          "naive": {
+            "nll_with_const": 3.520942650820294,
+            "nll_no_const": 2.602004117615621,
+            "PCC": 0.2265017499232351,
+            "Spearman": 0.18263844400887566,
+            "MSE": 3.3426650879684523,
+            "MAE": 0.5357732221105599,
+            "ENCE": 0.15904328090369593,
+            "n_cells": 202528,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            },
+            "cov_50": 0.8781273829233274,
+            "width_50": 0.9261070587848473,
+            "cov_80": 0.9251222160585847,
+            "width_80": 1.759632307494374,
+            "cov_90": 0.9315967797474702,
+            "width_90": 2.258463612546936,
+            "cov_95": 0.9350746563438141,
+            "width_95": 2.691125368238796
+          },
+          "mix": {
+            "nll_with_const": 2.221802539694131,
+            "nll_no_const": 1.3028640064894579,
+            "PCC": 0.2265017499232351,
+            "Spearman": 0.18263844400887566,
+            "MSE": 3.3426650879684523,
+            "MAE": 0.5357732221105599,
+            "ENCE": 0.4395455680033034,
+            "n_cells": 202528,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            },
+            "cov_50": 0.9124617766217618,
+            "width_50": 1.315685024777971,
+            "cov_80": 0.9340296263919707,
+            "width_80": 2.4998425982451145,
+            "cov_90": 0.9386951541214699,
+            "width_90": 3.208513233807757,
+            "cov_95": 0.9425634222557311,
+            "width_95": 3.823179310864591
+          },
+          "conformal_on_mix": {
+            "n_cal": 66562920,
+            "test_slide": "UC1",
+            "alpha_0.1": {
+              "q": 0.5178333113446146,
+              "empirical_coverage_global": 0.8893873289447471,
+              "mean_width": 1.0101050950993666,
+              "coverage_by_patient": {
+                "UC1": 0.8893873289447471
+              },
+              "coverage_per_gene": {
+                "median": 0.9500538197187549,
+                "IQR": 0.11941435258334654,
+                "q25": 0.8653544201295623,
+                "q75": 0.9847687727129089,
+                "frac_genes_within_pm5pct_of_nominal": 0.26304347826086955,
+                "nominal": 0.9,
+                "n_genes": 460
+              }
+            },
+            "alpha_0.2": {
+              "q": 0.29294212604881953,
+              "empirical_coverage_global": 0.7871829853263446,
+              "mean_width": 0.5714239072855483,
+              "coverage_by_patient": {
+                "UC1": 0.7871829853263446
+              },
+              "coverage_per_gene": {
+                "median": 0.8827865776583979,
+                "IQR": 0.2657607836941065,
+                "q25": 0.689607116053089,
+                "q75": 0.9553678997471955,
+                "frac_genes_within_pm5pct_of_nominal": 0.13043478260869565,
+                "nominal": 0.8,
+                "n_genes": 460
+              }
+            }
+          }
+        },
+        {
+          "fold": 0,
+          "seed": 44,
+          "test_slide": "UC1",
+          "naive": {
+            "nll_with_const": 3.4977640029516532,
+            "nll_no_const": 2.5788254697469806,
+            "PCC": 0.2268740734828221,
+            "Spearman": 0.18274080929885134,
+            "MSE": 3.3403943150293323,
+            "MAE": 0.5375459625216842,
+            "ENCE": 0.16273408356141286,
+            "n_cells": 202528,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            },
+            "cov_50": 0.8773790161918567,
+            "width_50": 0.932122143620317,
+            "cov_80": 0.9249924648100187,
+            "width_80": 1.7710611563606156,
+            "cov_90": 0.9315297144098594,
+            "width_90": 2.2731323812367195,
+            "cov_95": 0.9350447087938887,
+            "width_95": 2.708604284136576
+          },
+          "mix": {
+            "nll_with_const": 2.212326177128868,
+            "nll_no_const": 1.2933876439241951,
+            "PCC": 0.2268740734828221,
+            "Spearman": 0.18274080929885134,
+            "MSE": 3.3403943150293323,
+            "MAE": 0.5375459625216842,
+            "ENCE": 0.44419541339892027,
+            "n_cells": 202528,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            },
+            "cov_50": 0.9121769636146929,
+            "width_50": 1.3243489793788077,
+            "cov_80": 0.9340016002081516,
+            "width_80": 2.5163043823139026,
+            "cov_90": 0.9386985030947949,
+            "width_90": 3.2296417048858443,
+            "cov_95": 0.9425663526073904,
+            "width_95": 3.8483554368798427
+          },
+          "conformal_on_mix": {
+            "n_cal": 66562920,
+            "test_slide": "UC1",
+            "alpha_0.1": {
+              "q": 0.5216716928535269,
+              "empirical_coverage_global": 0.8896379115802345,
+              "mean_width": 1.0242933625031116,
+              "coverage_by_patient": {
+                "UC1": 0.8896379115802345
+              },
+              "coverage_per_gene": {
+                "median": 0.9504315452678148,
+                "IQR": 0.11957482422183596,
+                "q25": 0.8655951275872966,
+                "q75": 0.9851699518091326,
+                "frac_genes_within_pm5pct_of_nominal": 0.26304347826086955,
+                "nominal": 0.9,
+                "n_genes": 460
+              }
+            },
+            "alpha_0.2": {
+              "q": 0.296091970895804,
+              "empirical_coverage_global": 0.7880430918408705,
+              "mean_width": 0.5813714729662203,
+              "coverage_by_patient": {
+                "UC1": 0.7880430918408705
+              },
+              "coverage_per_gene": {
+                "median": 0.8813941775951968,
+                "IQR": 0.26318706549217885,
+                "q25": 0.6941398226418076,
+                "q75": 0.9573268881339865,
+                "frac_genes_within_pm5pct_of_nominal": 0.12608695652173912,
+                "nominal": 0.8,
+                "n_genes": 460
+              }
+            }
+          }
+        },
+        {
+          "fold": 1,
+          "seed": 42,
+          "test_slide": "UC6",
+          "naive": {
+            "nll_with_const": 4.2068242063976315,
+            "nll_no_const": 3.2878856731929584,
+            "PCC": 0.19575243865357428,
+            "Spearman": 0.16668674145896228,
+            "MSE": 5.110079856380072,
+            "MAE": 0.5824617993949333,
+            "ENCE": 0.17280492869004324,
+            "n_cells": 223781,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            },
+            "cov_50": 0.8522900300623882,
+            "width_50": 1.0188393408591978,
+            "cov_80": 0.9305385525405953,
+            "width_80": 1.9358265368092993,
+            "cov_90": 0.9414280324144549,
+            "width_90": 2.484606457250179,
+            "cov_95": 0.945993375122378,
+            "width_95": 2.960591186880112
+          },
+          "mix": {
+            "nll_with_const": 2.6000648754231523,
+            "nll_no_const": 1.681126342218479,
+            "PCC": 0.19575243865357428,
+            "Spearman": 0.16668674145896228,
+            "MSE": 5.110079856380072,
+            "MAE": 0.5824617993949333,
+            "ENCE": 0.49220558663559555,
+            "n_cells": 223781,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            },
+            "cov_50": 0.9069237334715637,
+            "width_50": 1.4497042630276171,
+            "cov_80": 0.944937053170967,
+            "width_80": 2.7544833325024367,
+            "cov_90": 0.9497525142496653,
+            "width_90": 3.5353410774106666,
+            "cov_95": 0.952832651021583,
+            "width_95": 4.212618705008602
+          },
+          "conformal_on_mix": {
+            "n_cal": 66562920,
+            "test_slide": "UC6",
+            "alpha_0.1": {
+              "q": 0.6526655252979336,
+              "empirical_coverage_global": 0.9029536641316442,
+              "mean_width": 1.4027966983272522,
+              "coverage_by_patient": {
+                "UC6": 0.9029536641316442
+              },
+              "coverage_per_gene": {
+                "median": 0.9558362863692629,
+                "IQR": 0.10595180109124547,
+                "q25": 0.881099154977411,
+                "q75": 0.9870509560686564,
+                "frac_genes_within_pm5pct_of_nominal": 0.2673913043478261,
+                "nominal": 0.9,
+                "n_genes": 460
+              }
+            },
+            "alpha_0.2": {
+              "q": 0.3667867025663154,
+              "empirical_coverage_global": 0.7970132581096853,
+              "mean_width": 0.788347408292313,
+              "coverage_by_patient": {
+                "UC6": 0.7970132581096853
+              },
+              "coverage_per_gene": {
+                "median": 0.8698772460575295,
+                "IQR": 0.2478014219259007,
+                "q25": 0.7190534495779356,
+                "q75": 0.9668548715038363,
+                "frac_genes_within_pm5pct_of_nominal": 0.13260869565217392,
+                "nominal": 0.8,
+                "n_genes": 460
+              }
+            }
+          }
+        },
+        {
+          "fold": 1,
+          "seed": 43,
+          "test_slide": "UC6",
+          "naive": {
+            "nll_with_const": 4.19822349443943,
+            "nll_no_const": 3.279284961234758,
+            "PCC": 0.19668553535543057,
+            "Spearman": 0.16748776843226235,
+            "MSE": 5.109039399525872,
+            "MAE": 0.5838447470961808,
+            "ENCE": 0.17336217428940712,
+            "n_cells": 223781,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            },
+            "cov_50": 0.8521403398470127,
+            "width_50": 1.0214566072766724,
+            "cov_80": 0.9304077861060979,
+            "width_80": 1.9407994246647822,
+            "cov_90": 0.941342787970304,
+            "width_90": 2.4909890897030222,
+            "cov_95": 0.9459806005988386,
+            "width_95": 2.968196562505633
+          },
+          "mix": {
+            "nll_with_const": 2.5962677597480606,
+            "nll_no_const": 1.677329226543388,
+            "PCC": 0.19668553535543057,
+            "Spearman": 0.16748776843226235,
+            "MSE": 5.109039399525872,
+            "MAE": 0.5838447470961808,
+            "ENCE": 0.49360109117184464,
+            "n_cells": 223781,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            },
+            "cov_50": 0.9069302130207658,
+            "width_50": 1.453452352975898,
+            "cov_80": 0.9449535677641359,
+            "width_80": 2.761604820349689,
+            "cov_90": 0.9498028934732968,
+            "width_90": 3.544481408093225,
+            "cov_95": 0.9529035083407439,
+            "width_95": 4.223510080737337
+          },
+          "conformal_on_mix": {
+            "n_cal": 66562920,
+            "test_slide": "UC6",
+            "alpha_0.1": {
+              "q": 0.6501617272766939,
+              "empirical_coverage_global": 0.902516532564932,
+              "mean_width": 1.4010280991300237,
+              "coverage_by_patient": {
+                "UC6": 0.902516532564932
+              },
+              "coverage_per_gene": {
+                "median": 0.9544219571813515,
+                "IQR": 0.10666231717616781,
+                "q25": 0.880312671763912,
+                "q75": 0.9869749889400798,
+                "frac_genes_within_pm5pct_of_nominal": 0.2673913043478261,
+                "nominal": 0.9,
+                "n_genes": 460
+              }
+            },
+            "alpha_0.2": {
+              "q": 0.3657415934030524,
+              "empirical_coverage_global": 0.7962861011435287,
+              "mean_width": 0.7881335179857378,
+              "coverage_by_patient": {
+                "UC6": 0.7962861011435287
+              },
+              "coverage_per_gene": {
+                "median": 0.8690036240788985,
+                "IQR": 0.2540307264691819,
+                "q25": 0.7134776857731443,
+                "q75": 0.9675084122423262,
+                "frac_genes_within_pm5pct_of_nominal": 0.13260869565217392,
+                "nominal": 0.8,
+                "n_genes": 460
+              }
+            }
+          }
+        },
+        {
+          "fold": 1,
+          "seed": 44,
+          "test_slide": "UC6",
+          "naive": {
+            "nll_with_const": 4.194839574342304,
+            "nll_no_const": 3.2759010411376317,
+            "PCC": 0.19523407164277792,
+            "Spearman": 0.16672196736951195,
+            "MSE": 5.113023661299127,
+            "MAE": 0.5837071640627118,
+            "ENCE": 0.17516754672051693,
+            "n_cells": 223781,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            },
+            "cov_50": 0.8523882433194099,
+            "width_50": 1.0237064375736062,
+            "cov_80": 0.9305975484960742,
+            "width_80": 1.9450741724267298,
+            "cov_90": 0.941407544604459,
+            "width_90": 2.4964756690480687,
+            "cov_95": 0.9459728775979155,
+            "width_95": 2.9747342250025097
+          },
+          "mix": {
+            "nll_with_const": 2.5972433039448912,
+            "nll_no_const": 1.678304770740218,
+            "PCC": 0.19523407164277792,
+            "Spearman": 0.16672196736951195,
+            "MSE": 5.113023661299127,
+            "MAE": 0.5837071640627118,
+            "ENCE": 0.49606919361143487,
+            "n_cells": 223781,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            },
+            "cov_50": 0.9070517992843546,
+            "width_50": 1.4565961475779916,
+            "cov_80": 0.9449536746232682,
+            "width_80": 2.767578128184345,
+            "cov_90": 0.9497701751498894,
+            "width_90": 3.552148065686209,
+            "cov_95": 0.9528558977400848,
+            "width_95": 4.23264546668
+          },
+          "conformal_on_mix": {
+            "n_cal": 66562920,
+            "test_slide": "UC6",
+            "alpha_0.1": {
+              "q": 0.652104805066817,
+              "empirical_coverage_global": 0.90300193531603,
+              "mean_width": 1.4082546797448332,
+              "coverage_by_patient": {
+                "UC6": 0.90300193531603
+              },
+              "coverage_per_gene": {
+                "median": 0.9539348738275368,
+                "IQR": 0.10808111501870132,
+                "q25": 0.8788938739213785,
+                "q75": 0.9869749889400798,
+                "frac_genes_within_pm5pct_of_nominal": 0.27391304347826084,
+                "nominal": 0.9,
+                "n_genes": 460
+              }
+            },
+            "alpha_0.2": {
+              "q": 0.36579756756086956,
+              "empirical_coverage_global": 0.796551937521214,
+              "mean_width": 0.7899591175441326,
+              "coverage_by_patient": {
+                "UC6": 0.796551937521214
+              },
+              "coverage_per_gene": {
+                "median": 0.8728153864715951,
+                "IQR": 0.2504412796439376,
+                "q25": 0.7157131302478763,
+                "q75": 0.9661544098918139,
+                "frac_genes_within_pm5pct_of_nominal": 0.14130434782608695,
+                "nominal": 0.8,
+                "n_genes": 460
+              }
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "seed": 42,
+          "test_slide": "UC7",
+          "naive": {
+            "nll_with_const": 3.6523297120617184,
+            "nll_no_const": 2.7333911788570453,
+            "PCC": 0.21390502342097614,
+            "Spearman": 0.1801922145367938,
+            "MSE": 3.8016892487257063,
+            "MAE": 0.551592766095376,
+            "ENCE": 0.1896832417182742,
+            "n_cells": 144702,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            },
+            "cov_50": 0.8536829664323621,
+            "width_50": 0.9981221235469946,
+            "cov_80": 0.9265963993166165,
+            "width_80": 1.896463177510681,
+            "cov_90": 0.9369363904107573,
+            "width_90": 2.434084132634458,
+            "cov_95": 0.9413652826528643,
+            "width_95": 2.900390124228306
+          },
+          "mix": {
+            "nll_with_const": 2.3260714728876466,
+            "nll_no_const": 1.4071329396829737,
+            "PCC": 0.21390502342097614,
+            "Spearman": 0.1801922145367938,
+            "MSE": 3.8016892487257063,
+            "MAE": 0.551592766095376,
+            "ENCE": 0.5002231806270752,
+            "n_cells": 144702,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            },
+            "cov_50": 0.9044788900486938,
+            "width_50": 1.4188781435708542,
+            "cov_80": 0.9401981613787376,
+            "width_80": 2.695912743717623,
+            "cov_90": 0.9452273127440923,
+            "width_90": 3.4601665406778688,
+            "cov_95": 0.948762223772635,
+            "width_95": 4.1230427199348
+          },
+          "conformal_on_mix": {
+            "n_cal": 102939260,
+            "test_slide": "UC7",
+            "alpha_0.1": {
+              "q": 0.6323829738217367,
+              "empirical_coverage_global": 0.8971894862785467,
+              "mean_width": 1.3303009866673317,
+              "coverage_by_patient": {
+                "UC7": 0.8971894862785467
+              },
+              "coverage_per_gene": {
+                "median": 0.9518942378128844,
+                "IQR": 0.11167433760417977,
+                "q25": 0.8750604691020165,
+                "q75": 0.9867348067061963,
+                "frac_genes_within_pm5pct_of_nominal": 0.29130434782608694,
+                "nominal": 0.9,
+                "n_genes": 460
+              }
+            },
+            "alpha_0.2": {
+              "q": 0.37012878718389286,
+              "empirical_coverage_global": 0.8025822334717287,
+              "mean_width": 0.7786147179280541,
+              "coverage_by_patient": {
+                "UC7": 0.8025822334717287
+              },
+              "coverage_per_gene": {
+                "median": 0.8832220701856228,
+                "IQR": 0.2451780210363368,
+                "q25": 0.7245286865419966,
+                "q75": 0.9697067075783334,
+                "frac_genes_within_pm5pct_of_nominal": 0.14130434782608695,
+                "nominal": 0.8,
+                "n_genes": 460
+              }
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "seed": 43,
+          "test_slide": "UC7",
+          "naive": {
+            "nll_with_const": 3.6543935033610806,
+            "nll_no_const": 2.735454970156408,
+            "PCC": 0.21617989378333416,
+            "Spearman": 0.18137239446809014,
+            "MSE": 3.7961599604142977,
+            "MAE": 0.5525822611722132,
+            "ENCE": 0.18345046162566916,
+            "n_cells": 144702,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            },
+            "cov_50": 0.8526590329871345,
+            "width_50": 0.9902453357642453,
+            "cov_80": 0.9259676107959206,
+            "width_80": 1.881497034956937,
+            "cov_90": 0.9365393825871822,
+            "width_90": 2.414875296655565,
+            "cov_95": 0.9411194250492617,
+            "width_95": 2.877501384507217
+          },
+          "mix": {
+            "nll_with_const": 2.3222080043376963,
+            "nll_no_const": 1.4032694711330236,
+            "PCC": 0.21617989378333416,
+            "Spearman": 0.18137239446809014,
+            "MSE": 3.7961599604142977,
+            "MAE": 0.5525822611722132,
+            "ENCE": 0.4914656212031051,
+            "n_cells": 144702,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            },
+            "cov_50": 0.9039270813239564,
+            "width_50": 1.4083991955928186,
+            "cov_80": 0.9399893514286933,
+            "width_80": 2.676002415601889,
+            "cov_90": 0.9451605638694937,
+            "width_90": 3.434611911240946,
+            "cov_95": 0.9487587834187563,
+            "width_95": 4.092592500957798
+          },
+          "conformal_on_mix": {
+            "n_cal": 102939260,
+            "test_slide": "UC7",
+            "alpha_0.1": {
+              "q": 0.636917060300487,
+              "empirical_coverage_global": 0.8974771239002135,
+              "mean_width": 1.3299438210685168,
+              "coverage_by_patient": {
+                "UC7": 0.8974771239002135
+              },
+              "coverage_per_gene": {
+                "median": 0.9505881052093268,
+                "IQR": 0.1085437658083509,
+                "q25": 0.8780390042984894,
+                "q75": 0.9865827701068403,
+                "frac_genes_within_pm5pct_of_nominal": 0.2956521739130435,
+                "nominal": 0.9,
+                "n_genes": 460
+              }
+            },
+            "alpha_0.2": {
+              "q": 0.3723149848341305,
+              "empirical_coverage_global": 0.8034916436959196,
+              "mean_width": 0.7774293458833761,
+              "coverage_by_patient": {
+                "UC7": 0.8034916436959196
+              },
+              "coverage_per_gene": {
+                "median": 0.8830251136819118,
+                "IQR": 0.23570855966054383,
+                "q25": 0.7309211344694613,
+                "q75": 0.9666296941300051,
+                "frac_genes_within_pm5pct_of_nominal": 0.1391304347826087,
+                "nominal": 0.8,
+                "n_genes": 460
+              }
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "seed": 44,
+          "test_slide": "UC7",
+          "naive": {
+            "nll_with_const": 3.660421145839695,
+            "nll_no_const": 2.7414826126350222,
+            "PCC": 0.21185827885688607,
+            "Spearman": 0.17912007521635714,
+            "MSE": 3.809068655252885,
+            "MAE": 0.5500589828356162,
+            "ENCE": 0.19119712035044986,
+            "n_cells": 144702,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            },
+            "cov_50": 0.8543358524535882,
+            "width_50": 0.9978621359122027,
+            "cov_80": 0.9264636527363884,
+            "width_80": 1.895969192892608,
+            "cov_90": 0.936750686418204,
+            "width_90": 2.4334501102422093,
+            "cov_95": 0.9412226506890022,
+            "width_95": 2.8996346399538053
+          },
+          "mix": {
+            "nll_with_const": 2.3305779934912856,
+            "nll_no_const": 1.4116394602866127,
+            "PCC": 0.21185827885688607,
+            "Spearman": 0.17912007521635714,
+            "MSE": 3.809068655252885,
+            "MAE": 0.5500589828356162,
+            "ENCE": 0.5014514093527642,
+            "n_cells": 144702,
+            "n_genes": 460,
+            "formulas": {
+              "nll_with_const": "0.5*((y-mu)^2/var + log(var) + log(2*pi))",
+              "nll_no_const": "0.5*((y-mu)^2/var + log(var))",
+              "ENCE_bins": 15,
+              "ENCE_rule": "equal_frequency_abs_err_minus_sd"
+            },
+            "cov_50": 0.9048705345258291,
+            "width_50": 1.4184659599948917,
+            "cov_80": 0.9400820907496246,
+            "width_80": 2.695129582062605,
+            "cov_90": 0.9451302466898989,
+            "width_90": 3.4591613635774783,
+            "cov_95": 0.9486533793890052,
+            "width_95": 4.121844977549487
+          },
+          "conformal_on_mix": {
+            "n_cal": 102939260,
+            "test_slide": "UC7",
+            "alpha_0.1": {
+              "q": 0.6301342017704361,
+              "empirical_coverage_global": 0.8971951651159534,
+              "mean_width": 1.32518532036983,
+              "coverage_by_patient": {
+                "UC7": 0.8971951651159534
+              },
+              "coverage_per_gene": {
+                "median": 0.9516938259319152,
+                "IQR": 0.11002093958618409,
+                "q25": 0.8770127572528368,
+                "q75": 0.9870336968390209,
+                "frac_genes_within_pm5pct_of_nominal": 0.29130434782608694,
+                "nominal": 0.9,
+                "n_genes": 460
+              }
+            },
+            "alpha_0.2": {
+              "q": 0.3678148817665172,
+              "empirical_coverage_global": 0.8027223264844752,
+              "mean_width": 0.7735223394652779,
+              "coverage_by_patient": {
+                "UC7": 0.8027223264844752
+              },
+              "coverage_per_gene": {
+                "median": 0.8871681110143605,
+                "IQR": 0.23733604234910377,
+                "q25": 0.7333606308136722,
+                "q75": 0.970696673162776,
+                "frac_genes_within_pm5pct_of_nominal": 0.14347826086956522,
+                "nominal": 0.8,
+                "n_genes": 460
+              }
+            }
+          }
+        }
+      ],
+      "summary": {},
+      "naive_mean_sd": {
+        "nll_with_const": {
+          "mean": 3.789297925147293,
+          "std": 0.3142891028771947,
+          "n": 9,
+          "ddof": 1
+        },
+        "nll_no_const": {
+          "mean": 2.87035939194262,
+          "std": 0.31428910287719475,
+          "n": 9,
+          "ddof": 1
+        },
+        "PCC": {
+          "mean": 0.21214480655103196,
+          "std": 0.013402061999867473,
+          "n": 9,
+          "ddof": 1
+        },
+        "Spearman": {
+          "mean": 0.17662622247779086,
+          "std": 0.007348387926552548,
+          "n": 9,
+          "ddof": 1
+        },
+        "MSE": {
+          "mean": 4.085020535829241,
+          "std": 0.7946757620797801,
+          "n": 9,
+          "ddof": 1
+        },
+        "MAE": {
+          "mean": 0.5570457634796755,
+          "std": 0.020783710234700443,
+          "n": 9,
+          "ddof": 1
+        },
+        "ENCE": {
+          "mean": 0.17478885800231925,
+          "std": 0.011450140038391917,
+          "n": 9,
+          "ddof": 1
+        }
+      },
+      "mix_mean_sd": {
+        "nll_with_const": {
+          "mean": 2.381164462601003,
+          "std": 0.16903254300314532,
+          "n": 9,
+          "ddof": 1
+        },
+        "nll_no_const": {
+          "mean": 1.4622259293963302,
+          "std": 0.1690325430031453,
+          "n": 9,
+          "ddof": 1
+        },
+        "PCC": {
+          "mean": 0.21214480655103196,
+          "std": 0.013402061999867473,
+          "n": 9,
+          "ddof": 1
+        },
+        "Spearman": {
+          "mean": 0.17662622247779086,
+          "std": 0.007348387926552548,
+          "n": 9,
+          "ddof": 1
+        },
+        "MSE": {
+          "mean": 4.085020535829241,
+          "std": 0.7946757620797801,
+          "n": 9,
+          "ddof": 1
+        },
+        "MAE": {
+          "mean": 0.5570457634796755,
+          "std": 0.020783710234700443,
+          "n": 9,
+          "ddof": 1
+        },
+        "ENCE": {
+          "mean": 0.47861859314775235,
+          "std": 0.026141297286183283,
+          "n": 9,
+          "ddof": 1
+        }
+      },
+      "conformal_summary": {
+        "alpha_0.1": {
+          "coverage_global": {
+            "mean": 0.8965648261129123,
+            "std": 0.005761812150147836,
+            "n": 9,
+            "ddof": 1
+          },
+          "mean_width": {
+            "mean": 1.2503065937716227,
+            "std": 0.17702199644639674,
+            "n": 9,
+            "ddof": 1
+          },
+          "coverage_by_patient": {
+            "UC1": {
+              "mean": 0.8895831759029633,
+              "std": 0.00017502059738617128,
+              "n": 3,
+              "ddof": 1
+            },
+            "UC6": {
+              "mean": 0.902824044004202,
+              "std": 0.00026740417119402207,
+              "n": 3,
+              "ddof": 1
+            },
+            "UC7": {
+              "mean": 0.8972872584315712,
+              "std": 0.00016445283346797068,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "coverage_per_gene_dist": {
+            "median": {
+              "mean": 0.9521549803935496,
+              "std": 0.002079293037749457,
+              "n": 9,
+              "ddof": 1
+            },
+            "IQR": {
+              "mean": 0.11241746935809917,
+              "std": 0.006163223926045615,
+              "n": 9,
+              "ddof": 1
+            },
+            "frac_genes_within_pm5pct_of_nominal": {
+              "mean": 0.27487922705314005,
+              "std": 0.013966909614055353,
+              "n": 9,
+              "ddof": 1
+            }
+          }
+        },
+        "alpha_0.2": {
+          "coverage_global": {
+            "mean": 0.7958100220036836,
+            "std": 0.006560186096943017,
+            "n": 9,
+            "ddof": 1
+          },
+          "mean_width": {
+            "mean": 0.7140725471684892,
+            "std": 0.10307103163981192,
+            "n": 9,
+            "ddof": 1
+          },
+          "coverage_by_patient": {
+            "UC1": {
+              "mean": 0.7878808992022002,
+              "std": 0.0006326086760872903,
+              "n": 3,
+              "ddof": 1
+            },
+            "UC6": {
+              "mean": 0.7966170989248093,
+              "std": 0.0003679318139905599,
+              "n": 3,
+              "ddof": 1
+            },
+            "UC7": {
+              "mean": 0.8029320678840411,
+              "std": 0.0004896430638584221,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "coverage_per_gene_dist": {
+            "median": {
+              "mean": 0.8792466074924894,
+              "std": 0.006763383969679532,
+              "n": 9,
+              "ddof": 1
+            },
+            "IQR": {
+              "mean": 0.2511591671462403,
+              "std": 0.010840348254169942,
+              "n": 9,
+              "ddof": 1
+            },
+            "frac_genes_within_pm5pct_of_nominal": {
+              "mean": 0.13502415458937198,
+              "std": 0.0063792814716155805,
+              "n": 9,
+              "ddof": 1
+            }
+          }
+        }
+      }
+    },
+    "formulas": {
+      "fuse_mu": "0.5*(mu_cnx + mu_mid)",
+      "var_naive": "0.25*(s_cnx + s_mid)",
+      "var_mix": "0.5*(s_cnx + s_mid) + 0.25*(mu_cnx - mu_mid)^2",
+      "conformal": "split |y-mu|/sigma_mix; cal=val patient, eval=test patient"
+    }
+  },
+  "block_c": {
+    "description": "SNR_g baselines + Val_PCC / Mean_y_train / Detect_rate_train (log pre-zscore)",
+    "seed": 42,
+    "cuts": [
+      "100%",
+      "80%",
+      "60%",
+      "40%",
+      "20%",
+      "10%"
+    ],
+    "note": "Mean_y_train, Detect_rate_train, Var(y_train) use log-scale expr BEFORE z-score",
+    "models": {
+      "midnight12k": {
+        "per_fold": [
+          {
+            "fold": 0,
+            "test_slide": "UC1",
+            "train_slides": [
+              "UC6"
+            ],
+            "cuts": {
+              "SNR_g": {
+                "100%": 0.21023722025850514,
+                "80%": 0.2473610989796409,
+                "60%": 0.286240143259077,
+                "40%": 0.3310397926821758,
+                "20%": 0.41033872876964184,
+                "10%": 0.47486845938407857
+              },
+              "Var(mu_hat)": {
+                "100%": 0.21023722025850514,
+                "80%": 0.24455612595865323,
+                "60%": 0.2762221144374158,
+                "40%": 0.3221615214369313,
+                "20%": 0.38500585239987983,
+                "10%": 0.4460398088330808
+              },
+              "Val_PCC": {
+                "100%": 0.21023722025850514,
+                "80%": 0.24786430961712144,
+                "60%": 0.28900789827383816,
+                "40%": 0.33731154526875523,
+                "20%": 0.4136693909278382,
+                "10%": 0.4917656128173289
+              },
+              "Mean_y_train": {
+                "100%": 0.21023722025850514,
+                "80%": 0.24414109590733182,
+                "60%": 0.27790539234664047,
+                "40%": 0.31536903311296,
+                "20%": 0.3508428493514657,
+                "10%": 0.40516189331917657
+              },
+              "Detect_rate_train": {
+                "100%": 0.21023722025850514,
+                "80%": 0.24421277236544245,
+                "60%": 0.2767236694985447,
+                "40%": 0.3118461238665749,
+                "20%": 0.3379145455344216,
+                "10%": 0.3660698783300493
+              },
+              "Var(y_train)": {
+                "100%": 0.21023722025850514,
+                "80%": 0.24506915272847793,
+                "60%": 0.27965148595124617,
+                "40%": 0.31612573098391294,
+                "20%": 0.3627366304964475,
+                "10%": 0.4196417760103941
+              },
+              "Oracle": {
+                "100%": 0.21023722025850514,
+                "80%": 0.25375931863875495,
+                "60%": 0.30241255343392276,
+                "40%": 0.36035889314244623,
+                "20%": 0.4481837687932927,
+                "10%": 0.5234223856874134
+              },
+              "Random": {
+                "100%": 0.21023722025850514,
+                "80%": 0.21118150303483044,
+                "60%": 0.20997293769005276,
+                "40%": 0.2129652544574049,
+                "20%": 0.2128066684153569,
+                "10%": 0.20647225973725258
+              }
+            }
+          },
+          {
+            "fold": 1,
+            "test_slide": "UC6",
+            "train_slides": [
+              "UC1"
+            ],
+            "cuts": {
+              "SNR_g": {
+                "100%": 0.19063202144765376,
+                "80%": 0.22533522067216993,
+                "60%": 0.26335620923993597,
+                "40%": 0.3149166827940423,
+                "20%": 0.39977044474495493,
+                "10%": 0.4832878490181073
+              },
+              "Var(mu_hat)": {
+                "100%": 0.19063202144765376,
+                "80%": 0.2236660003387521,
+                "60%": 0.2611215788250168,
+                "40%": 0.3111764591835115,
+                "20%": 0.39851733872100065,
+                "10%": 0.4653267646613328
+              },
+              "Val_PCC": {
+                "100%": 0.19063202144765376,
+                "80%": 0.22777690329973627,
+                "60%": 0.27104232433265535,
+                "40%": 0.3305745994591195,
+                "20%": 0.4218784488089707,
+                "10%": 0.4866983786873195
+              },
+              "Mean_y_train": {
+                "100%": 0.19063202144765376,
+                "80%": 0.2186288911515199,
+                "60%": 0.23472961177374574,
+                "40%": 0.2527727301880393,
+                "20%": 0.27528323445712094,
+                "10%": 0.30651853164738935
+              },
+              "Detect_rate_train": {
+                "100%": 0.19063202144765376,
+                "80%": 0.21834511692008085,
+                "60%": 0.2320311744224982,
+                "40%": 0.2506712971700598,
+                "20%": 0.26873984594788886,
+                "10%": 0.3022742815234739
+              },
+              "Var(y_train)": {
+                "100%": 0.19063202144765376,
+                "80%": 0.21943059447727611,
+                "60%": 0.23600316526827173,
+                "40%": 0.2584616380095806,
+                "20%": 0.2946302124461078,
+                "10%": 0.3330466219264528
+              },
+              "Oracle": {
+                "100%": 0.19063202144765376,
+                "80%": 0.23032794793581832,
+                "60%": 0.27776493709804356,
+                "40%": 0.3394267579297657,
+                "20%": 0.4379184890700423,
+                "10%": 0.5256875131441199
+              },
+              "Random": {
+                "100%": 0.19063202144765376,
+                "80%": 0.19114766196492028,
+                "60%": 0.18923782810718123,
+                "40%": 0.19106009178453265,
+                "20%": 0.18480463363824962,
+                "10%": 0.1789457133508024
+              }
+            }
+          },
+          {
+            "fold": 2,
+            "test_slide": "UC7",
+            "train_slides": [
+              "UC1"
+            ],
+            "cuts": {
+              "SNR_g": {
+                "100%": 0.2099108699871146,
+                "80%": 0.2488429708363306,
+                "60%": 0.28717544515603693,
+                "40%": 0.34151172856597795,
+                "20%": 0.4266765929920518,
+                "10%": 0.5092955740249675
+              },
+              "Var(mu_hat)": {
+                "100%": 0.2099108699871146,
+                "80%": 0.24658032357642104,
+                "60%": 0.2862968735035806,
+                "40%": 0.33020046960724436,
+                "20%": 0.4234049650638,
+                "10%": 0.5007677211061768
+              },
+              "Val_PCC": {
+                "100%": 0.2099108699871146,
+                "80%": 0.25032790768739727,
+                "60%": 0.29650579665558063,
+                "40%": 0.35820031315898115,
+                "20%": 0.44129765973142954,
+                "10%": 0.5140673369169235
+              },
+              "Mean_y_train": {
+                "100%": 0.2099108699871146,
+                "80%": 0.24152859202560806,
+                "60%": 0.2606466454386279,
+                "40%": 0.2837726791672733,
+                "20%": 0.30749771703520545,
+                "10%": 0.3308236114680767
+              },
+              "Detect_rate_train": {
+                "100%": 0.2099108699871146,
+                "80%": 0.2413410921315359,
+                "60%": 0.2569422920005045,
+                "40%": 0.2803607970152212,
+                "20%": 0.30243316527618014,
+                "10%": 0.32739812556816184
+              },
+              "Var(y_train)": {
+                "100%": 0.2099108699871146,
+                "80%": 0.24183735137415605,
+                "60%": 0.26342615290828375,
+                "40%": 0.2907311896510098,
+                "20%": 0.3276678806413775,
+                "10%": 0.3608133441404156
+              },
+              "Oracle": {
+                "100%": 0.2099108699871146,
+                "80%": 0.25282573932781816,
+                "60%": 0.3027010359193968,
+                "40%": 0.367856256906753,
+                "20%": 0.4658622900428979,
+                "10%": 0.5481202349714611
+              },
+              "Random": {
+                "100%": 0.2099108699871146,
+                "80%": 0.21037176312529482,
+                "60%": 0.20751107222319623,
+                "40%": 0.2093012958415784,
+                "20%": 0.2043213347641184,
+                "10%": 0.20100214260772034
+              }
+            }
+          }
+        ],
+        "summary_mean_sd": {
+          "SNR_g": {
+            "100%": {
+              "mean": 0.2035933705644245,
+              "std": 0.011226043573762728,
+              "n": 3,
+              "ddof": 1
+            },
+            "80%": {
+              "mean": 0.2405130968293805,
+              "std": 0.013165292610976317,
+              "n": 3,
+              "ddof": 1
+            },
+            "60%": {
+              "mean": 0.2789239325516833,
+              "std": 0.013490152120823365,
+              "n": 3,
+              "ddof": 1
+            },
+            "40%": {
+              "mean": 0.32915606801406533,
+              "std": 0.013397217206262434,
+              "n": 3,
+              "ddof": 1
+            },
+            "20%": {
+              "mean": 0.41226192216888286,
+              "std": 0.013555781350104889,
+              "n": 3,
+              "ddof": 1
+            },
+            "10%": {
+              "mean": 0.48915062747571775,
+              "std": 0.017946745779012237,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "Var(mu_hat)": {
+            "100%": {
+              "mean": 0.2035933705644245,
+              "std": 0.011226043573762728,
+              "n": 3,
+              "ddof": 1
+            },
+            "80%": {
+              "mean": 0.23826748329127545,
+              "std": 0.012685693607704968,
+              "n": 3,
+              "ddof": 1
+            },
+            "60%": {
+              "mean": 0.27454685558867103,
+              "std": 0.01267098002112913,
+              "n": 3,
+              "ddof": 1
+            },
+            "40%": {
+              "mean": 0.321179483409229,
+              "std": 0.009549949851515667,
+              "n": 3,
+              "ddof": 1
+            },
+            "20%": {
+              "mean": 0.4023093853948934,
+              "std": 0.019478389995757982,
+              "n": 3,
+              "ddof": 1
+            },
+            "10%": {
+              "mean": 0.4707114315335302,
+              "std": 0.027758459493212668,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "Val_PCC": {
+            "100%": {
+              "mean": 0.2035933705644245,
+              "std": 0.011226043573762728,
+              "n": 3,
+              "ddof": 1
+            },
+            "80%": {
+              "mean": 0.24198970686808496,
+              "std": 0.012370132085685924,
+              "n": 3,
+              "ddof": 1
+            },
+            "60%": {
+              "mean": 0.28551867308735807,
+              "std": 0.013085416500309453,
+              "n": 3,
+              "ddof": 1
+            },
+            "40%": {
+              "mean": 0.3420288192956186,
+              "std": 0.014404322963613079,
+              "n": 3,
+              "ddof": 1
+            },
+            "20%": {
+              "mean": 0.42561516648941283,
+              "std": 0.014188114869085706,
+              "n": 3,
+              "ddof": 1
+            },
+            "10%": {
+              "mean": 0.49751044280719064,
+              "std": 0.014560812901509427,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "Mean_y_train": {
+            "100%": {
+              "mean": 0.2035933705644245,
+              "std": 0.011226043573762728,
+              "n": 3,
+              "ddof": 1
+            },
+            "80%": {
+              "mean": 0.23476619302815327,
+              "std": 0.014036227343064851,
+              "n": 3,
+              "ddof": 1
+            },
+            "60%": {
+              "mean": 0.25776054985300473,
+              "std": 0.02173209994033489,
+              "n": 3,
+              "ddof": 1
+            },
+            "40%": {
+              "mean": 0.2839714808227575,
+              "std": 0.03129862499441111,
+              "n": 3,
+              "ddof": 1
+            },
+            "20%": {
+              "mean": 0.31120793361459737,
+              "std": 0.03791619879477527,
+              "n": 3,
+              "ddof": 1
+            },
+            "10%": {
+              "mean": 0.34750134547821415,
+              "std": 0.05139297918259291,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "Detect_rate_train": {
+            "100%": {
+              "mean": 0.2035933705644245,
+              "std": 0.011226043573762728,
+              "n": 3,
+              "ddof": 1
+            },
+            "80%": {
+              "mean": 0.2346329938056864,
+              "std": 0.014178604900410162,
+              "n": 3,
+              "ddof": 1
+            },
+            "60%": {
+              "mean": 0.2552323786405158,
+              "std": 0.02239525913680418,
+              "n": 3,
+              "ddof": 1
+            },
+            "40%": {
+              "mean": 0.2809594060172853,
+              "std": 0.030591806172407962,
+              "n": 3,
+              "ddof": 1
+            },
+            "20%": {
+              "mean": 0.3030291855861635,
+              "std": 0.034591201133802756,
+              "n": 3,
+              "ddof": 1
+            },
+            "10%": {
+              "mean": 0.33191409514056164,
+              "std": 0.03213666175664351,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "Var(y_train)": {
+            "100%": {
+              "mean": 0.2035933705644245,
+              "std": 0.011226043573762728,
+              "n": 3,
+              "ddof": 1
+            },
+            "80%": {
+              "mean": 0.23544569952663671,
+              "std": 0.013963302879512078,
+              "n": 3,
+              "ddof": 1
+            },
+            "60%": {
+              "mean": 0.2596936013759339,
+              "std": 0.022062251252244845,
+              "n": 3,
+              "ddof": 1
+            },
+            "40%": {
+              "mean": 0.28843951954816777,
+              "std": 0.02890027194566352,
+              "n": 3,
+              "ddof": 1
+            },
+            "20%": {
+              "mean": 0.32834490786131093,
+              "std": 0.03405825625754065,
+              "n": 3,
+              "ddof": 1
+            },
+            "10%": {
+              "mean": 0.37116724735908746,
+              "std": 0.04421631668967466,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "Random": {
+            "100%": {
+              "mean": 0.2035933705644245,
+              "std": 0.011226043573762728,
+              "n": 3,
+              "ddof": 1
+            },
+            "80%": {
+              "mean": 0.2042336427083485,
+              "std": 0.011340021547303363,
+              "n": 3,
+              "ddof": 1
+            },
+            "60%": {
+              "mean": 0.20224061267347673,
+              "std": 0.011327819748404576,
+              "n": 3,
+              "ddof": 1
+            },
+            "40%": {
+              "mean": 0.20444221402783866,
+              "std": 0.011733160059664715,
+              "n": 3,
+              "ddof": 1
+            },
+            "20%": {
+              "mean": 0.20064421227257498,
+              "std": 0.014358600568228864,
+              "n": 3,
+              "ddof": 1
+            },
+            "10%": {
+              "mean": 0.1954733718985918,
+              "std": 0.014572342576159024,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "Oracle": {
+            "100%": {
+              "mean": 0.2035933705644245,
+              "std": 0.011226043573762728,
+              "n": 3,
+              "ddof": 1
+            },
+            "80%": {
+              "mean": 0.24563766863413047,
+              "std": 0.013266821528825135,
+              "n": 3,
+              "ddof": 1
+            },
+            "60%": {
+              "mean": 0.29429284215045437,
+              "std": 0.014314312404102279,
+              "n": 3,
+              "ddof": 1
+            },
+            "40%": {
+              "mean": 0.3558806359929883,
+              "std": 0.014734320253854065,
+              "n": 3,
+              "ddof": 1
+            },
+            "20%": {
+              "mean": 0.45065484930207766,
+              "std": 0.014134839311549104,
+              "n": 3,
+              "ddof": 1
+            },
+            "10%": {
+              "mean": 0.5324100446009982,
+              "std": 0.013652481888137497,
+              "n": 3,
+              "ddof": 1
+            }
+          }
+        }
+      },
+      "convnext_tiny": {
+        "per_fold": [
+          {
+            "fold": 0,
+            "test_slide": "UC1",
+            "train_slides": [
+              "UC6"
+            ],
+            "cuts": {
+              "SNR_g": {
+                "100%": 0.22017211807574116,
+                "80%": 0.25757530687904207,
+                "60%": 0.29838099044128036,
+                "40%": 0.3421218913475889,
+                "20%": 0.4098013509064913,
+                "10%": 0.48560784659955814
+              },
+              "Var(mu_hat)": {
+                "100%": 0.22017211807574116,
+                "80%": 0.23617487935782422,
+                "60%": 0.25432409046133864,
+                "40%": 0.2820962236366303,
+                "20%": 0.3175889754996245,
+                "10%": 0.3557011858609495
+              },
+              "Val_PCC": {
+                "100%": 0.22017211807574116,
+                "80%": 0.2594064318358426,
+                "60%": 0.30019557064994273,
+                "40%": 0.3498732006966906,
+                "20%": 0.42327982049597346,
+                "10%": 0.4847100299337636
+              },
+              "Mean_y_train": {
+                "100%": 0.22017211807574116,
+                "80%": 0.25485581254709005,
+                "60%": 0.2887185852320028,
+                "40%": 0.32530591373696277,
+                "20%": 0.3622440407457559,
+                "10%": 0.4152910550651343
+              },
+              "Detect_rate_train": {
+                "100%": 0.22017211807574116,
+                "80%": 0.25497713226421026,
+                "60%": 0.28709595270819316,
+                "40%": 0.3217757220744439,
+                "20%": 0.348490048766784,
+                "10%": 0.3768237936108009
+              },
+              "Var(y_train)": {
+                "100%": 0.22017211807574116,
+                "80%": 0.25564932551843295,
+                "60%": 0.29035989826450637,
+                "40%": 0.3259288882634238,
+                "20%": 0.3730606691020986,
+                "10%": 0.4296828602319178
+              },
+              "Oracle": {
+                "100%": 0.22017211807574116,
+                "80%": 0.26512868882602325,
+                "60%": 0.3147718316295009,
+                "40%": 0.3720277044112268,
+                "20%": 0.4566811177393664,
+                "10%": 0.5317901249812997
+              },
+              "Random": {
+                "100%": 0.22017211807574116,
+                "80%": 0.22111663160146988,
+                "60%": 0.21981963114781333,
+                "40%": 0.22314627189839284,
+                "20%": 0.221888693114401,
+                "10%": 0.21554025787652634
+              }
+            }
+          },
+          {
+            "fold": 1,
+            "test_slide": "UC6",
+            "train_slides": [
+              "UC1"
+            ],
+            "cuts": {
+              "SNR_g": {
+                "100%": 0.18022555159961642,
+                "80%": 0.2124824234026322,
+                "60%": 0.24705199490341803,
+                "40%": 0.2925995871546152,
+                "20%": 0.3700081980584756,
+                "10%": 0.4328493752881237
+              },
+              "Var(mu_hat)": {
+                "100%": 0.18022555159961642,
+                "80%": 0.20205575587739155,
+                "60%": 0.2314031023171096,
+                "40%": 0.2651889899115422,
+                "20%": 0.3111874377481518,
+                "10%": 0.3053537481261984
+              },
+              "Val_PCC": {
+                "100%": 0.18022555159961642,
+                "80%": 0.21507964403945548,
+                "60%": 0.2545944599272764,
+                "40%": 0.3090345078836317,
+                "20%": 0.3912060850340387,
+                "10%": 0.44181369568990625
+              },
+              "Mean_y_train": {
+                "100%": 0.18022555159961642,
+                "80%": 0.20700182194781044,
+                "60%": 0.22390916108059278,
+                "40%": 0.2434603732443698,
+                "20%": 0.2646939511127446,
+                "10%": 0.2943630894727033
+              },
+              "Detect_rate_train": {
+                "100%": 0.18022555159961642,
+                "80%": 0.20675116194331128,
+                "60%": 0.2216504451656795,
+                "40%": 0.240967881379892,
+                "20%": 0.2602524399028524,
+                "10%": 0.28936645121354126
+              },
+              "Var(y_train)": {
+                "100%": 0.18022555159961642,
+                "80%": 0.20758243872905555,
+                "60%": 0.22519395021262809,
+                "40%": 0.24774175528031978,
+                "20%": 0.2825179526420391,
+                "10%": 0.3224244499983995
+              },
+              "Oracle": {
+                "100%": 0.18022555159961642,
+                "80%": 0.21722082244029836,
+                "60%": 0.26097361781242967,
+                "40%": 0.31819159966772015,
+                "20%": 0.4062865480132725,
+                "10%": 0.48040533584097156
+              },
+              "Random": {
+                "100%": 0.18022555159961645,
+                "80%": 0.18069009097665042,
+                "60%": 0.1789191371189309,
+                "40%": 0.18061703428722228,
+                "20%": 0.1753915547241416,
+                "10%": 0.16992761261720696
+              }
+            }
+          },
+          {
+            "fold": 2,
+            "test_slide": "UC7",
+            "train_slides": [
+              "UC1"
+            ],
+            "cuts": {
+              "SNR_g": {
+                "100%": 0.19680707732686248,
+                "80%": 0.23175652497625182,
+                "60%": 0.2695857028213694,
+                "40%": 0.3207503645579614,
+                "20%": 0.38700176378631074,
+                "10%": 0.459855606050595
+              },
+              "Var(mu_hat)": {
+                "100%": 0.19680707732686248,
+                "80%": 0.2217895255073571,
+                "60%": 0.25290810323718504,
+                "40%": 0.2833731674966301,
+                "20%": 0.3309302601543174,
+                "10%": 0.3652169544037189
+              },
+              "Val_PCC": {
+                "100%": 0.19680707732686248,
+                "80%": 0.23449834080605322,
+                "60%": 0.2778456059109042,
+                "40%": 0.33301788507758273,
+                "20%": 0.4097376605900733,
+                "10%": 0.4752570144508196
+              },
+              "Mean_y_train": {
+                "100%": 0.19680707732686248,
+                "80%": 0.2269567248307715,
+                "60%": 0.24696958131507796,
+                "40%": 0.27323401681370224,
+                "20%": 0.301598793786505,
+                "10%": 0.3265516255860743
+              },
+              "Detect_rate_train": {
+                "100%": 0.19680707732686248,
+                "80%": 0.22691906279373064,
+                "60%": 0.24436442619122134,
+                "40%": 0.26947956020518654,
+                "20%": 0.2979533298184042,
+                "10%": 0.32168681644227193
+              },
+              "Var(y_train)": {
+                "100%": 0.19680707732686248,
+                "80%": 0.22712178912352893,
+                "60%": 0.24939710811873816,
+                "40%": 0.2792198258381256,
+                "20%": 0.31958582851549855,
+                "10%": 0.35772726587627246
+              },
+              "Oracle": {
+                "100%": 0.19680707732686248,
+                "80%": 0.23687528685221207,
+                "60%": 0.28283008906072465,
+                "40%": 0.34310053491398046,
+                "20%": 0.4319728706841883,
+                "10%": 0.5050329831631287
+              },
+              "Random": {
+                "100%": 0.19680707732686248,
+                "80%": 0.19714378942820907,
+                "60%": 0.19466143201478164,
+                "40%": 0.19602604425852643,
+                "20%": 0.19143151783361606,
+                "10%": 0.18915006927968733
+              }
+            }
+          }
+        ],
+        "summary_mean_sd": {
+          "SNR_g": {
+            "100%": {
+              "mean": 0.19906824900074005,
+              "std": 0.020069048714673122,
+              "n": 3,
+              "ddof": 1
+            },
+            "80%": {
+              "mean": 0.23393808508597536,
+              "std": 0.022625459960816753,
+              "n": 3,
+              "ddof": 1
+            },
+            "60%": {
+              "mean": 0.27167289605535594,
+              "std": 0.025728072749984055,
+              "n": 3,
+              "ddof": 1
+            },
+            "40%": {
+              "mean": 0.31849061435338855,
+              "std": 0.0248383676272346,
+              "n": 3,
+              "ddof": 1
+            },
+            "20%": {
+              "mean": 0.3889371042504259,
+              "std": 0.019967045610966464,
+              "n": 3,
+              "ddof": 1
+            },
+            "10%": {
+              "mean": 0.45943760931275895,
+              "std": 0.026381719328627814,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "Var(mu_hat)": {
+            "100%": {
+              "mean": 0.19906824900074005,
+              "std": 0.020069048714673122,
+              "n": 3,
+              "ddof": 1
+            },
+            "80%": {
+              "mean": 0.2200067202475243,
+              "std": 0.017129286112214908,
+              "n": 3,
+              "ddof": 1
+            },
+            "60%": {
+              "mean": 0.2462117653385444,
+              "std": 0.01284420609911528,
+              "n": 3,
+              "ddof": 1
+            },
+            "40%": {
+              "mean": 0.2768861270149342,
+              "std": 0.010150118655319252,
+              "n": 3,
+              "ddof": 1
+            },
+            "20%": {
+              "mean": 0.31990222446736455,
+              "std": 0.01007264114968919,
+              "n": 3,
+              "ddof": 1
+            },
+            "10%": {
+              "mean": 0.3420906294636223,
+              "std": 0.03216887160812235,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "Val_PCC": {
+            "100%": {
+              "mean": 0.19906824900074005,
+              "std": 0.020069048714673122,
+              "n": 3,
+              "ddof": 1
+            },
+            "80%": {
+              "mean": 0.2363281388937838,
+              "std": 0.022219971869196425,
+              "n": 3,
+              "ddof": 1
+            },
+            "60%": {
+              "mean": 0.2775452121627078,
+              "std": 0.022802039428265728,
+              "n": 3,
+              "ddof": 1
+            },
+            "40%": {
+              "mean": 0.330641864552635,
+              "std": 0.020522763284243108,
+              "n": 3,
+              "ddof": 1
+            },
+            "20%": {
+              "mean": 0.40807452204002853,
+              "std": 0.01610141760833582,
+              "n": 3,
+              "ddof": 1
+            },
+            "10%": {
+              "mean": 0.4672602466914964,
+              "std": 0.02253852465973748,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "Mean_y_train": {
+            "100%": {
+              "mean": 0.19906824900074005,
+              "std": 0.020069048714673122,
+              "n": 3,
+              "ddof": 1
+            },
+            "80%": {
+              "mean": 0.22960478644189064,
+              "std": 0.024036644457810615,
+              "n": 3,
+              "ddof": 1
+            },
+            "60%": {
+              "mean": 0.2531991092092245,
+              "std": 0.03285073253440939,
+              "n": 3,
+              "ddof": 1
+            },
+            "40%": {
+              "mean": 0.2806667679316783,
+              "std": 0.041425927467197386,
+              "n": 3,
+              "ddof": 1
+            },
+            "20%": {
+              "mean": 0.3095122618816685,
+              "std": 0.04925415951797384,
+              "n": 3,
+              "ddof": 1
+            },
+            "10%": {
+              "mean": 0.3454019233746373,
+              "std": 0.06262901492614403,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "Detect_rate_train": {
+            "100%": {
+              "mean": 0.19906824900074005,
+              "std": 0.020069048714673122,
+              "n": 3,
+              "ddof": 1
+            },
+            "80%": {
+              "mean": 0.22954911900041738,
+              "std": 0.02422032101533351,
+              "n": 3,
+              "ddof": 1
+            },
+            "60%": {
+              "mean": 0.25103694135503135,
+              "std": 0.03322906044914239,
+              "n": 3,
+              "ddof": 1
+            },
+            "40%": {
+              "mean": 0.27740772121984075,
+              "std": 0.040983149979408995,
+              "n": 3,
+              "ddof": 1
+            },
+            "20%": {
+              "mean": 0.30223193949601357,
+              "std": 0.044274132177672836,
+              "n": 3,
+              "ddof": 1
+            },
+            "10%": {
+              "mean": 0.32929235375553806,
+              "std": 0.0442219383696089,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "Var(y_train)": {
+            "100%": {
+              "mean": 0.19906824900074005,
+              "std": 0.020069048714673122,
+              "n": 3,
+              "ddof": 1
+            },
+            "80%": {
+              "mean": 0.23011785112367247,
+              "std": 0.024173098519578207,
+              "n": 3,
+              "ddof": 1
+            },
+            "60%": {
+              "mean": 0.25498365219862423,
+              "std": 0.03294020799027242,
+              "n": 3,
+              "ddof": 1
+            },
+            "40%": {
+              "mean": 0.2842968231272897,
+              "std": 0.03934004152431761,
+              "n": 3,
+              "ddof": 1
+            },
+            "20%": {
+              "mean": 0.3250548167532121,
+              "std": 0.045518438574382904,
+              "n": 3,
+              "ddof": 1
+            },
+            "10%": {
+              "mean": 0.36994485870219657,
+              "std": 0.054663002316928055,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "Random": {
+            "100%": {
+              "mean": 0.19906824900074005,
+              "std": 0.020069048714673108,
+              "n": 3,
+              "ddof": 1
+            },
+            "80%": {
+              "mean": 0.19965017066877647,
+              "std": 0.020329479996174165,
+              "n": 3,
+              "ddof": 1
+            },
+            "60%": {
+              "mean": 0.19780006676050865,
+              "std": 0.020630096315867638,
+              "n": 3,
+              "ddof": 1
+            },
+            "40%": {
+              "mean": 0.19992978348138055,
+              "std": 0.021531683582267508,
+              "n": 3,
+              "ddof": 1
+            },
+            "20%": {
+              "mean": 0.1962372552240529,
+              "std": 0.023618156226092563,
+              "n": 3,
+              "ddof": 1
+            },
+            "10%": {
+              "mean": 0.1915393132578069,
+              "std": 0.02289999382048744,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "Oracle": {
+            "100%": {
+              "mean": 0.19906824900074005,
+              "std": 0.020069048714673122,
+              "n": 3,
+              "ddof": 1
+            },
+            "80%": {
+              "mean": 0.23974159937284456,
+              "std": 0.024082207664738054,
+              "n": 3,
+              "ddof": 1
+            },
+            "60%": {
+              "mean": 0.2861918461675517,
+              "std": 0.027056200964119207,
+              "n": 3,
+              "ddof": 1
+            },
+            "40%": {
+              "mean": 0.3444399463309758,
+              "std": 0.026943033620890535,
+              "n": 3,
+              "ddof": 1
+            },
+            "20%": {
+              "mean": 0.43164684547894244,
+              "std": 0.025198866716488997,
+              "n": 3,
+              "ddof": 1
+            },
+            "10%": {
+              "mean": 0.5057428146617999,
+              "std": 0.02569974774810789,
+              "n": 3,
+              "ddof": 1
+            }
+          }
+        }
+      },
+      "fuse_50_50": {
+        "per_fold": [
+          {
+            "fold": 0,
+            "test_slide": "UC1",
+            "train_slides": [
+              "UC6"
+            ],
+            "cuts": {
+              "SNR_g": {
+                "100%": 0.22631219384025114,
+                "80%": 0.2657247128105234,
+                "60%": 0.30569143073133065,
+                "40%": 0.3520520850582651,
+                "20%": 0.4321057179375835,
+                "10%": 0.5010186323653096
+              },
+              "Var(mu_hat)": {
+                "100%": 0.22631219384025114,
+                "80%": 0.24578709613247748,
+                "60%": 0.2799341326418748,
+                "40%": 0.32108381960468885,
+                "20%": 0.3757341664895648,
+                "10%": 0.45511798536323983
+              },
+              "Val_PCC": {
+                "100%": 0.22631219384025114,
+                "80%": 0.26645624046780186,
+                "60%": 0.3090337950184155,
+                "40%": 0.3587175044231117,
+                "20%": 0.4346804033316996,
+                "10%": 0.4921168182855067
+              },
+              "Mean_y_train": {
+                "100%": 0.22631219384025114,
+                "80%": 0.2618616429882304,
+                "60%": 0.29634124148920504,
+                "40%": 0.3337118871631506,
+                "20%": 0.37022582299845375,
+                "10%": 0.4243396869658128
+              },
+              "Detect_rate_train": {
+                "100%": 0.22631219384025114,
+                "80%": 0.26197547889071005,
+                "60%": 0.29478890335767705,
+                "40%": 0.3300090352194789,
+                "20%": 0.35640326118015725,
+                "10%": 0.385359102131232
+              },
+              "Var(y_train)": {
+                "100%": 0.22631219384025114,
+                "80%": 0.26277502546572185,
+                "60%": 0.29811748079753114,
+                "40%": 0.33446671848144865,
+                "20%": 0.38165831245967874,
+                "10%": 0.4387003415790589
+              },
+              "Oracle": {
+                "100%": 0.22631219384025114,
+                "80%": 0.27259375183316675,
+                "60%": 0.3233589102392611,
+                "40%": 0.3820127823754497,
+                "20%": 0.4682037211630655,
+                "10%": 0.5418207334435504
+              },
+              "Random": {
+                "100%": 0.2263121938402511,
+                "80%": 0.22729448449493286,
+                "60%": 0.22600103636931096,
+                "40%": 0.22928254361597836,
+                "20%": 0.22836940165776154,
+                "10%": 0.22174155765653425
+              }
+            }
+          },
+          {
+            "fold": 1,
+            "test_slide": "UC6",
+            "train_slides": [
+              "UC1"
+            ],
+            "cuts": {
+              "SNR_g": {
+                "100%": 0.19575243865357428,
+                "80%": 0.2307113999748886,
+                "60%": 0.26854983431057655,
+                "40%": 0.3213251617372684,
+                "20%": 0.41024136851015297,
+                "10%": 0.48106400668621063
+              },
+              "Var(mu_hat)": {
+                "100%": 0.19575243865357428,
+                "80%": 0.22315659995998113,
+                "60%": 0.2590239009932966,
+                "40%": 0.3046684470027685,
+                "20%": 0.36992479158241465,
+                "10%": 0.43072990121562843
+              },
+              "Val_PCC": {
+                "100%": 0.19575243865357428,
+                "80%": 0.2341055082987346,
+                "60%": 0.27665245600476646,
+                "40%": 0.3363990782881561,
+                "20%": 0.42509618628284207,
+                "10%": 0.48483454241700796
+              },
+              "Mean_y_train": {
+                "100%": 0.19575243865357428,
+                "80%": 0.22478786128846442,
+                "60%": 0.24193093885222208,
+                "40%": 0.2610011432907018,
+                "20%": 0.2830541488390578,
+                "10%": 0.3139755083248019
+              },
+              "Detect_rate_train": {
+                "100%": 0.19575243865357428,
+                "80%": 0.22449936006855947,
+                "60%": 0.23935510166853236,
+                "40%": 0.2586680970498887,
+                "20%": 0.27695792862821533,
+                "10%": 0.3090509432570442
+              },
+              "Var(y_train)": {
+                "100%": 0.19575243865357428,
+                "80%": 0.22555669909090045,
+                "60%": 0.24322546234327383,
+                "40%": 0.26619124620059587,
+                "20%": 0.3027119327377042,
+                "10%": 0.34225166378461797
+              },
+              "Oracle": {
+                "100%": 0.19575243865357428,
+                "80%": 0.23593142861500382,
+                "60%": 0.28347763186995534,
+                "40%": 0.34500883365778817,
+                "20%": 0.441488488536814,
+                "10%": 0.5248661196750143
+              },
+              "Random": {
+                "100%": 0.19575243865357428,
+                "80%": 0.19629771356868214,
+                "60%": 0.19445928874247592,
+                "40%": 0.19628926602194754,
+                "20%": 0.19006399880429103,
+                "10%": 0.18376566441350048
+              }
+            }
+          },
+          {
+            "fold": 2,
+            "test_slide": "UC7",
+            "train_slides": [
+              "UC1"
+            ],
+            "cuts": {
+              "SNR_g": {
+                "100%": 0.21390502342097614,
+                "80%": 0.25272241484439606,
+                "60%": 0.29316470159919583,
+                "40%": 0.3472296696905371,
+                "20%": 0.4238678651011508,
+                "10%": 0.504901156153368
+              },
+              "Var(mu_hat)": {
+                "100%": 0.21390502342097614,
+                "80%": 0.24535198500574473,
+                "60%": 0.2816419400295,
+                "40%": 0.32526104548267776,
+                "20%": 0.39752455541621085,
+                "10%": 0.47084598599568656
+              },
+              "Val_PCC": {
+                "100%": 0.21390502342097614,
+                "80%": 0.25498775253325456,
+                "60%": 0.30213088064414,
+                "40%": 0.36207284365335235,
+                "20%": 0.4454753368930972,
+                "10%": 0.5126176599575125
+              },
+              "Mean_y_train": {
+                "100%": 0.21390502342097614,
+                "80%": 0.2465924666397294,
+                "60%": 0.26691831937869603,
+                "40%": 0.292016601766986,
+                "20%": 0.3182726230310357,
+                "10%": 0.34267289904148684
+              },
+              "Detect_rate_train": {
+                "100%": 0.21390502342097614,
+                "80%": 0.24647111935748556,
+                "60%": 0.26365442646235443,
+                "40%": 0.2883727004366886,
+                "20%": 0.3133118994857954,
+                "10%": 0.3380980817196162
+              },
+              "Var(y_train)": {
+                "100%": 0.21390502342097614,
+                "80%": 0.24691966447457875,
+                "60%": 0.2695827484063372,
+                "40%": 0.2987164175036647,
+                "20%": 0.33831405040362605,
+                "10%": 0.37406870771361433
+              },
+              "Oracle": {
+                "100%": 0.21390502342097614,
+                "80%": 0.2573649507096928,
+                "60%": 0.3072340194729791,
+                "40%": 0.37218559193222417,
+                "20%": 0.4684644176260285,
+                "10%": 0.5465785556513331
+              },
+              "Random": {
+                "100%": 0.21390502342097614,
+                "80%": 0.21439300906197034,
+                "60%": 0.21168511703574994,
+                "40%": 0.21331150945440208,
+                "20%": 0.2082122871575373,
+                "10%": 0.20505195306810178
+              }
+            }
+          }
+        ],
+        "summary_mean_sd": {
+          "SNR_g": {
+            "100%": {
+              "mean": 0.21198988530493387,
+              "std": 0.015369628322443075,
+              "n": 3,
+              "ddof": 1
+            },
+            "80%": {
+              "mean": 0.24971950920993602,
+              "std": 0.017698759861035775,
+              "n": 3,
+              "ddof": 1
+            },
+            "60%": {
+              "mean": 0.28913532221370103,
+              "std": 0.018895805615128755,
+              "n": 3,
+              "ddof": 1
+            },
+            "40%": {
+              "mean": 0.34020230549535685,
+              "std": 0.016524945986065385,
+              "n": 3,
+              "ddof": 1
+            },
+            "20%": {
+              "mean": 0.4220716505162958,
+              "std": 0.011042292972808232,
+              "n": 3,
+              "ddof": 1
+            },
+            "10%": {
+              "mean": 0.49566126506829605,
+              "std": 0.012789779589431257,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "Var(mu_hat)": {
+            "100%": {
+              "mean": 0.21198988530493387,
+              "std": 0.015369628322443075,
+              "n": 3,
+              "ddof": 1
+            },
+            "80%": {
+              "mean": 0.23809856036606777,
+              "std": 0.012941945989917726,
+              "n": 3,
+              "ddof": 1
+            },
+            "60%": {
+              "mean": 0.2735333245548905,
+              "std": 0.012594509938286931,
+              "n": 3,
+              "ddof": 1
+            },
+            "40%": {
+              "mean": 0.31700443736337836,
+              "std": 0.010885531573686677,
+              "n": 3,
+              "ddof": 1
+            },
+            "20%": {
+              "mean": 0.3810611711627301,
+              "std": 0.01455058332202784,
+              "n": 3,
+              "ddof": 1
+            },
+            "10%": {
+              "mean": 0.4522312908581849,
+              "std": 0.0202132337441177,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "Val_PCC": {
+            "100%": {
+              "mean": 0.21198988530493387,
+              "std": 0.015369628322443075,
+              "n": 3,
+              "ddof": 1
+            },
+            "80%": {
+              "mean": 0.25184983376659703,
+              "std": 0.016402053792384873,
+              "n": 3,
+              "ddof": 1
+            },
+            "60%": {
+              "mean": 0.29593904388910736,
+              "std": 0.017055553666766365,
+              "n": 3,
+              "ddof": 1
+            },
+            "40%": {
+              "mean": 0.3523964754548734,
+              "std": 0.013955361422040236,
+              "n": 3,
+              "ddof": 1
+            },
+            "20%": {
+              "mean": 0.43508397550254635,
+              "std": 0.010195567555152435,
+              "n": 3,
+              "ddof": 1
+            },
+            "10%": {
+              "mean": 0.4965230068866757,
+              "std": 0.01440611948302446,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "Mean_y_train": {
+            "100%": {
+              "mean": 0.21198988530493387,
+              "std": 0.015369628322443075,
+              "n": 3,
+              "ddof": 1
+            },
+            "80%": {
+              "mean": 0.24441399030547473,
+              "std": 0.01863264988493736,
+              "n": 3,
+              "ddof": 1
+            },
+            "60%": {
+              "mean": 0.26839683324004104,
+              "std": 0.02723526685550668,
+              "n": 3,
+              "ddof": 1
+            },
+            "40%": {
+              "mean": 0.29557654407361283,
+              "std": 0.036485859734164086,
+              "n": 3,
+              "ddof": 1
+            },
+            "20%": {
+              "mean": 0.3238508649561824,
+              "std": 0.043852739722502795,
+              "n": 3,
+              "ddof": 1
+            },
+            "10%": {
+              "mean": 0.36032936477736716,
+              "std": 0.05726147106465201,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "Detect_rate_train": {
+            "100%": {
+              "mean": 0.21198988530493387,
+              "std": 0.015369628322443075,
+              "n": 3,
+              "ddof": 1
+            },
+            "80%": {
+              "mean": 0.24431531943891835,
+              "std": 0.018830838416269677,
+              "n": 3,
+              "ddof": 1
+            },
+            "60%": {
+              "mean": 0.26593281049618794,
+              "std": 0.027787044963113218,
+              "n": 3,
+              "ddof": 1
+            },
+            "40%": {
+              "mean": 0.29234994423535204,
+              "std": 0.03583638117758025,
+              "n": 3,
+              "ddof": 1
+            },
+            "20%": {
+              "mean": 0.31555769643138937,
+              "std": 0.03977025168405136,
+              "n": 3,
+              "ddof": 1
+            },
+            "10%": {
+              "mean": 0.3441693757026308,
+              "std": 0.03851466260611942,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "Var(y_train)": {
+            "100%": {
+              "mean": 0.21198988530493387,
+              "std": 0.015369628322443075,
+              "n": 3,
+              "ddof": 1
+            },
+            "80%": {
+              "mean": 0.2450837963437337,
+              "std": 0.018676958086933506,
+              "n": 3,
+              "ddof": 1
+            },
+            "60%": {
+              "mean": 0.2703085638490474,
+              "std": 0.027453206161362806,
+              "n": 3,
+              "ddof": 1
+            },
+            "40%": {
+              "mean": 0.2997914607285697,
+              "std": 0.034150429239541556,
+              "n": 3,
+              "ddof": 1
+            },
+            "20%": {
+              "mean": 0.3408947652003363,
+              "std": 0.03953641086957715,
+              "n": 3,
+              "ddof": 1
+            },
+            "10%": {
+              "mean": 0.3850069043590971,
+              "std": 0.04914590493078145,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "Random": {
+            "100%": {
+              "mean": 0.21198988530493387,
+              "std": 0.015369628322443063,
+              "n": 3,
+              "ddof": 1
+            },
+            "80%": {
+              "mean": 0.21266173570852845,
+              "std": 0.015570739627001312,
+              "n": 3,
+              "ddof": 1
+            },
+            "60%": {
+              "mean": 0.21071514738251226,
+              "std": 0.015793229298813143,
+              "n": 3,
+              "ddof": 1
+            },
+            "40%": {
+              "mean": 0.21296110636410934,
+              "std": 0.01649942963691348,
+              "n": 3,
+              "ddof": 1
+            },
+            "20%": {
+              "mean": 0.2088818958731966,
+              "std": 0.019161478382831835,
+              "n": 3,
+              "ddof": 1
+            },
+            "10%": {
+              "mean": 0.2035197250460455,
+              "std": 0.019034256196007644,
+              "n": 3,
+              "ddof": 1
+            }
+          },
+          "Oracle": {
+            "100%": {
+              "mean": 0.21198988530493387,
+              "std": 0.015369628322443075,
+              "n": 3,
+              "ddof": 1
+            },
+            "80%": {
+              "mean": 0.2552967103859544,
+              "std": 0.01841846083324595,
+              "n": 3,
+              "ddof": 1
+            },
+            "60%": {
+              "mean": 0.3046901871940652,
+              "std": 0.020061964088541967,
+              "n": 3,
+              "ddof": 1
+            },
+            "40%": {
+              "mean": 0.366402402655154,
+              "std": 0.019167864091641663,
+              "n": 3,
+              "ddof": 1
+            },
+            "20%": {
+              "mean": 0.45938554244196933,
+              "std": 0.015499851435561478,
+              "n": 3,
+              "ddof": 1
+            },
+            "10%": {
+              "mean": 0.5377551362566325,
+              "std": 0.011412899691627064,
+              "n": 3,
+              "ddof": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

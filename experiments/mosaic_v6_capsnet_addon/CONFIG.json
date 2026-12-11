@@ -1,0 +1,29 @@
+{
+  "suite": "mosaic_v6_capsnet_addon",
+  "version": "6.0.0-capsnet",
+  "mode": "REMOTO_SSH",
+  "remote": {
+    "host": "root@38.49.42.120",
+    "port": 54237,
+    "identity": "~/.ssh/id_ed25519",
+    "remote_dir": "/workspace/mosaic2_v6",
+    "local_download_dir": "/home/thiago/Documents/cursor_projects/MOSAIC-2/results_v6_capsnet_downloaded"
+  },
+  "seeds": [42, 43, 44],
+  "ddof": 1,
+  "genes": 460,
+  "n_lineages": 9,
+  "snr_cuts": [1.0, 0.4, 0.2, 0.1],
+  "folds": [
+    {"fold": 0, "test": "UC1", "val": "UC6", "train": ["UC7", "UC9"]},
+    {"fold": 1, "test": "UC6", "val": "UC7", "train": ["UC9", "UC1"]},
+    {"fold": 2, "test": "UC7", "val": "UC9", "train": ["UC1", "UC6"]},
+    {"fold": 3, "test": "UC9", "val": "UC1", "train": ["UC6", "UC7"]}
+  ],
+  "phase1_suite": "/workspace/mosaic2_v6/experiments/mosaic_v6_gpu_suite",
+  "do_not_touch": [
+    "experiments/mosaic_v6_gpu_suite/",
+    "experiments/mosaic_v4_*",
+    "manuscript_v5_0/"
+  ]
+}

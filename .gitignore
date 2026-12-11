@@ -69,3 +69,9 @@ nohup.out
 *~
 .DS_Store
 Thumbs.db
+
+.secrets/
+*.iam.json
+
+# Cloned third-party repositories (avoid broken embedded gitlinks)
+third_party/

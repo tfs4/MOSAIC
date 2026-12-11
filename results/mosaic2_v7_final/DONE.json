@@ -1,0 +1,19 @@
+{
+  "DONE": true,
+  "pack": {
+    "status": "DONE",
+    "zip": "/workspace/mosaic2_v7/bundles/mosaic2_v7_ncomm_bundle.zip",
+    "sha256": "ec5d3ab740d7d4a0dce0a29c0b53a020f08a8bd8f7fd8a1aa644610c664735f9",
+    "report": "/workspace/mosaic2_v7/reports/FINAL_V7_REPORT.md"
+  },
+  "at": "2026-12-09T12:09:28.777817+00:00",
+  "amlc": {
+    "midnight": 9,
+    "convnext_tiny": 9
+  },
+  "ood_L1_L3": {
+    "midnight12k": "DONE",
+    "convnext_tiny": "DONE"
+  },
+  "npz_count": 180
+}

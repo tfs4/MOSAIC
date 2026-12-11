@@ -1,0 +1,28 @@
+{
+  "phase0_bootstrap": {
+    "status": "DONE"
+  },
+  "block1_uncertainty_ood": {
+    "status": "DONE",
+    "at": "2026-12-09T12:09:28.777817+00:00",
+    "amlc_ready": {
+      "midnight12k": true,
+      "convnext_tiny": true
+    },
+    "ood_L1_L3": {
+      "midnight12k": "DONE",
+      "convnext_tiny": "DONE"
+    }
+  },
+  "block2_snr_vs_trainvar": {
+    "status": "DONE"
+  },
+  "pack": {
+    "status": "DONE",
+    "zip": "/workspace/mosaic2_v7/bundles/mosaic2_v7_ncomm_bundle.zip",
+    "sha256": "ec5d3ab740d7d4a0dce0a29c0b53a020f08a8bd8f7fd8a1aa644610c664735f9",
+    "report": "/workspace/mosaic2_v7/reports/FINAL_V7_REPORT.md"
+  },
+  "updated_at": "2026-12-09T12:09:28.777817+00:00",
+  "note": "OOD L1-L3 stress inference completed on frozen 18 AMLC checkpoints; no retrain"
+}
